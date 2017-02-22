@@ -1,4 +1,4 @@
-Welcome to the TwoStepperControl wiki!
+Welcome to the TwoStepperControl Wiki!
 
 Two Stepper Control (TSC) is a software project for standalone control of astronomical telescopes. The basic design philosophy is that everything that is necessary for an amateur astronomers endeavour is provided by a single hardware unit with additional cables, adapters, laptops, monitors and so on. These tasks include
 * compensation of the Earth's motion
