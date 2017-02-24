@@ -25,20 +25,37 @@ For the time being, the basic hardware necessary to assemble a control unit cons
 * two Phidget 1067 bipolar stepper controllers. Maximum voltage for the 1067 is 30 V DC, maximum current per coil is 4 A. This provides enough torque to drive even very heavy telescopes at the cost of a rather coarse subdivision of 16 microsteps. Details on the 1067 can be found under [http://www.phidgets.com/docs/1067_User_Guide](http://www.phidgets.com/docs/1067_User_Guide).
 * a sufficient power supply for the steppers (usually in the 12 V range) and a power supply capable of providing stable 5 V and at least 2 A for the Raspberry Pi 3. It makes sense to combine the power supplies, therefore a combination of a 12 V power supply in the range of 120 or more Watts and a powerful step down converter from 12 V to 5 V makes sense.
 
-With this setup and a WLAN-connection, it is possible to operate TSC via  [VNC](https://en.wikipedia.org/wiki/Virtual_Network_Computing) on a cell phone or tablet (Fig. 1). However, TSC is more powerful than a standard telescope handbox, and in order to utilize these features, we recommend the additional use of 
+With this setup and a WLAN-connection, it is possible to operate TSC via  [VNC](https://en.wikipedia.org/wiki/Virtual_Network_Computing) on a cell phone or tablet (Fig. 2). However, TSC is more powerful than a standard telescope handbox, and in order to utilize these features, we recommend the additional use of 
 * a 5 - 7" touchscreen display; the minimum screen size is 800x480 pixels. Currently, an Adafruit 5" HDMI display ([Adafruit HDMI 5"](https://www.adafruit.com/products/2260)) or the [Official 7" Raspberry Pi Display](https://thepihut.com/products/official-raspberry-pi-7-touchscreen-display) are used. It is not recommended to use displays with smaller resolution.
 * an Arduino Uno compatible microcontroller and a HC-05 compatible bluetooth controller (to be found for instance here - [HC-05 supply](https://www.sgbotic.com/index.php?dispatch=products.view&product_id=1939)) for the handbox
 * a RS 232 interface for the Raspberry and a USB - RS232 converter for LX 200 operation; currently, this device from [Conrad](https://www.conrad.at/de/rs232-erweiterungs-platine-fuer-den-raspberry-pi-1337093.html) is used.
 
 ![Export of the TSC user interface to a smartphone via VNC.](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/tsc_vnc.jpg)
-Fig. 1: If a WLAN-connection is present, the graphical user interface of TSC can be transferred to a tablet or smartphone. A direct WiFi solution for cases where a WLAN is not available is possible but not yet implemented.
+Fig. 2: If a WLAN-connection is present, the graphical user interface of TSC can be transferred to a tablet or smartphone. A direct WiFi solution for cases where a WLAN is not available is possible but not yet implemented.
 
-# Technical details
+##  Technical details
 
 Using the Phidget 1067 boards, TSC can operate two bipolar stepper motors independently with an operating voltage of up to 30 V DC and a maximum coil current of 4 A. Microstepping mode is limited to 1/16 step using this controller. Independent controller boards are necessary as a Raspberry Pi does not feature a real-time operating system, therefore it cannot provide switching pulses to the driver of a stepper. Rather than that, the driver boards are connected via a serial connection (in the case of the Phidget 1067, this is USB 2.0), and basic parameters - the number of steps, the acceleration and the final velocity of the rotation motion - are provided to a separate microcontroller on board of the Phidget 1067.
 
 However, the usage of other stepper controller boards is feasible; a particularly interesting system is based on the STMicro L6470 dSPIN controller, for instance available from [SparkFun](https://www.sparkfun.com/products/13752) - it provides only 3A current but can provide microstepping down to 1/128 step, and it communicates via SPI, a serial protocol also available on the Raspberry Pi.
 
 The development environment used is Qt 5.3.2 using C++ and the Qt-Creator IDE. Further functionality is provided by the libphidget 2.1.8 for controlling the Phidget 1067 boards, [INDI 1.2.0](http://indilib.org/about.html) for interfacing to a guide camera and OpenCV 2 for basic image processing in autoguiding. 
+
+## Current functionality
+At the time, the following functionality was implemented but not fully tested as far as autoguiding is concerned:
+* Control of two bipolar stepper motors 
+* Internal catalogs or user-edited observation lists; conversion to the current epoch is supported.
+* Support for basic LX 200 control using the standard RS232 serial protocol. Currently, Cartes du Ciel - Skychart - and Computer Aided Astronomy work both on LInux and WIndows platforms.
+* Support for a custom Bluetooth handbox for telescope control
+* Support for various cameras using the INDI-environment. Currently, only QHY cameras are supported. In this case, camera gain and exposure time can be 
+* ST 4 based guiding commands for using an external autoguiding program
+* Basic autoguiding without additional external hardware
+* Free parametrization of motor current, gears, worm wheels
+* Inversion of guiding direction for use on the southern hemisphere
+ 
+## Future updates
+* Full ASCOM or INDI support for LX200 commands deployed form other software systems such as Stellarium.
+* Support for more cameras available via INDI. Theoretically, drivers for Apogee, ATIK, FLI, I-Nova, Imaging Source, Meade DSI, Moravian, QHY, QSI, SBIG, Starlight Express, ZW Optics ASI and standard webcams are available but were not tested yet.
+* Support for the more cost effective STMicro L6470 dSPIN stepper driver. 
 
 
