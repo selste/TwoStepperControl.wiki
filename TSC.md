@@ -10,7 +10,8 @@ Two Stepper Control (TSC) is a software project for standalone control of astron
 * support for a wireless handbox
 * sufficient power for large amateur telescopes in the 100 kg + class
 
-A video showing TSC moving a 12.5" telescope with approximately 80 kg optical tube assembly weight can be found under [https://www.youtube.com/watch?v=UP_1_4hufko](https://www.youtube.com/watch?v=UP_1_4hufko).
+![](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/development_stage.jpg)
+Fig. 1: TSC driving the authors 12.5" f/4 Houghton telescope. The optical tube assembly weights approximately 80 kg, and all mobile parts of the mount have a toal weight of more than 350 kg. A video showing TSC moving this telescope can be found under [https://www.youtube.com/watch?v=UP_1_4hufko](https://www.youtube.com/watch?v=UP_1_4hufko).
 
 While TSC should be capable of driving a telescope by itself using a miniature computer (currently a Raspberry Pi 3 Model B), it also provides interfaces to external hardware. These include
 * a basic LX200 interface to communicate via the serial port with external planetarium programs such as Cartes du Ciel or CAA.
