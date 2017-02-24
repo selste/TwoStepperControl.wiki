@@ -31,3 +31,5 @@ With this setup and a WLAN-connection, it is possible to operate TSC via  [VNC](
 * a RS 232 interface for the Raspberry and a USB - RS232 converter for LX 200 operation; currently, this device from [Conrad](https://www.conrad.at/de/rs232-erweiterungs-platine-fuer-den-raspberry-pi-1337093.html) is used.
 
 ![Export of the TSC user interface to a smartphone via VNC.](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/tsc_vnc.jpg)
+Fig. 1: If a WLAN-connection is present, the graphical user interface of TSC can be transferred to a tablet or smartphone. A direct WiFi solution for cases where a WLAN is not available is possible but not yet implemented.
+
