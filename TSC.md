@@ -10,6 +10,8 @@ Two Stepper Control (TSC) is a software project for standalone control of astron
 * support for a wireless handbox
 * sufficient power for large amateur telescopes in the 100 kg + class
 
+A youtube - video showing TSC moving a 12.5" telescope with approximately 80 kg optical tube assembly weight can be found under 
+
 While TSC should be capable of driving a telescope by itself using a miniature computer (currently a Raspberry Pi 3 Model B), it also provides interfaces to external hardware. These include
 * a basic LX200 interface to communicate via the serial port with external planetarium programs such as Cartes du Ciel or CAA.
 * a ST4 interface for using an external autoguiding software
@@ -34,10 +36,9 @@ With this setup and a WLAN-connection, it is possible to operate TSC via  [VNC](
 * a RS 232 interface for the Raspberry and a USB - RS232 converter for LX 200 operation; currently, this device from [Conrad](https://www.conrad.at/de/rs232-erweiterungs-platine-fuer-den-raspberry-pi-1337093.html) is used.
 
 ![Export of the TSC user interface to a smartphone via VNC.](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/tsc_vnc.jpg)
-Fig. 2: If a WLAN-connection is present, the graphical user interface of TSC can be transferred to a tablet or smartphone. A direct WiFi solution for cases where a WLAN is not available is possible but not yet implemented.
+Fig. 2: If a WLAN-connection is present, the graphical user interface of TSC can be transferred to a tablet or smartphone. A direct WiFi solution for cases where a WLAN is not available is possible but not yet implemented. The display in the background is a standard computer monitor connected to the Raspberry Pi via HDMI.
 
 ##  Technical details
-
 Using the Phidget 1067 boards, TSC can operate two bipolar stepper motors independently with an operating voltage of up to 30 V DC and a maximum coil current of 4 A. Microstepping mode is limited to 1/16 step using this controller. Independent controller boards are necessary as a Raspberry Pi does not feature a real-time operating system, therefore it cannot provide switching pulses to the driver of a stepper. Rather than that, the driver boards are connected via a serial connection (in the case of the Phidget 1067, this is USB 2.0), and basic parameters - the number of steps, the acceleration and the final velocity of the rotation motion - are provided to a separate microcontroller on board of the Phidget 1067.
 
 However, the usage of other stepper controller boards is feasible; a particularly interesting system is based on the STMicro L6470 dSPIN controller, for instance available from [SparkFun](https://www.sparkfun.com/products/13752) - it provides only 3A current but can provide microstepping down to 1/128 step, and it communicates via SPI, a serial protocol also available on the Raspberry Pi.
@@ -46,6 +47,7 @@ The development environment used is Qt 5.3.2 using C++ and the Qt-Creator IDE. F
 
 ## Current functionality
 At the time, the following functionality was implemented but not fully tested as far as autoguiding is concerned:
+* Equatorial fork mounts are currently supported.
 * Control of two bipolar stepper motors 
 * Internal catalogs or user-edited observation lists; conversion to the current epoch is supported.
 * Support for basic LX 200 control using the standard RS232 serial protocol. Currently, Cartes du Ciel - Skychart - and Computer Aided Astronomy work both on LInux and WIndows platforms.
@@ -53,12 +55,14 @@ At the time, the following functionality was implemented but not fully tested as
 * Support for various cameras using the INDI-environment. Currently, only QHY cameras are supported. In this case, camera gain and exposure time can be 
 * ST 4 based guiding commands for using an external autoguiding program
 * Basic autoguiding without additional external hardware
-* Free parametrization of motor current, gears, worm wheels
+* Free parametrisation of motor current, gears, worm wheels
 * Inversion of guiding direction for use on the southern hemisphere
  
 ## Future updates
 * Full ASCOM or INDI support for LX200 commands deployed form other software systems such as Stellarium.
 * Support for more cameras available via INDI. Theoretically, drivers for Apogee, ATIK, FLI, I-Nova, Imaging Source, Meade DSI, Moravian, QHY, QSI, SBIG, Starlight Express, ZW Optics ASI and standard webcams are available but were not tested yet.
 * Support for the more cost effective STMicro L6470 dSPIN stepper driver. 
+* Support for german equatorial mounts
+* Three star alignment
 
 
