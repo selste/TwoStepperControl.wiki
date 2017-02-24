@@ -18,7 +18,7 @@ While TSC should be capable of driving a telescope by itself using a miniature c
 
 ## Required hardware
 ![](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/tsc.jpg)
-Fig. 1: Current hardware for TSC, consisting of a Raspberry Pi 3 Model B, a USB 2.0 hub, two Phidget 1067 stepper controllers, a RS232 breakpit board, an Adafruit 5" HDMI touchscreen display and an internal 12V-5V step-down converter for supplying the Raspberry.
+Fig. 2: Current hardware for TSC, consisting of a Raspberry Pi 3 Model B, a USB 2.0 hub, two Phidget 1067 stepper controllers, a RS232 breakout board, an Adafruit 5" HDMI touchscreen display and an internal 12V-5V step-down converter for supplying the Raspberry.
 
 For the time being, the basic hardware necessary to assemble a control unit consists of
 * a Raspberry Pi 3 Model B running Raspian Jessie
@@ -27,6 +27,7 @@ For the time being, the basic hardware necessary to assemble a control unit cons
 * various HDMI and USB connector cables
 * a set of heatsinks for the Raspberry Pi (e.g. from [Pimoroni](https://shop.pimoroni.com/products/heatsink) or [Conrad](https://www.conrad.at/de/kuehlungs-kit-raspberry-pi-a-b-b-cubieboard-banana-pi-1267831.html)).
 * a 16 GB SD-Card
+* a 5V fan for cooling the Raspberry Pi 3
 * two Phidget 1067 bipolar stepper controllers. Maximum voltage for the 1067 is 30 V DC, maximum current per coil is 4 A. This provides enough torque to drive even very heavy telescopes at the cost of a rather coarse subdivision of 16 microsteps. Details on the 1067 can be found under [http://www.phidgets.com/docs/1067_User_Guide](http://www.phidgets.com/docs/1067_User_Guide).
 * a sufficient power supply for the steppers (usually in the 12 V range) and a power supply capable of providing stable 5 V and at least 2 A for the Raspberry Pi 3. It makes sense to combine the power supplies, therefore a combination of a 12 V power supply in the range of 120 or more Watts and a powerful step down converter from 12 V to 5 V makes sense.
 
@@ -36,7 +37,7 @@ With this setup and a WLAN-connection, it is possible to operate TSC via  [VNC](
 * a RS 232 interface for the Raspberry and a USB - RS232 converter for LX 200 operation; currently, this device from [Conrad](https://www.conrad.at/de/rs232-erweiterungs-platine-fuer-den-raspberry-pi-1337093.html) is used.
 
 ![Export of the TSC user interface to a smartphone via VNC.](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/tsc_vnc.jpg)
-Fig. 2: If a WLAN-connection is present, the graphical user interface of TSC can be transferred to a tablet or smartphone. A direct WiFi solution for cases where a WLAN is not available is possible but not yet implemented. The display in the background is a standard computer monitor connected to the Raspberry Pi via HDMI.
+Fig. 3: If a WLAN-connection is present, the graphical user interface of TSC can be transferred to a tablet or smartphone. A direct WiFi solution for cases where a WLAN is not available is possible but not yet implemented. The display in the background is a standard computer monitor connected to the Raspberry Pi via HDMI.
 
 ##  Technical details
 Using the Phidget 1067 boards, TSC can operate two bipolar stepper motors independently with an operating voltage of up to 30 V DC and a maximum coil current of 4 A. Microstepping mode is limited to 1/16 step using this controller. Independent controller boards are necessary as a Raspberry Pi does not feature a real-time operating system, therefore it cannot provide switching pulses to the driver of a stepper. Rather than that, the driver boards are connected via a serial connection (in the case of the Phidget 1067, this is USB 2.0), and basic parameters - the number of steps, the acceleration and the final velocity of the rotation motion - are provided to a separate microcontroller on board of the Phidget 1067.
@@ -65,6 +66,11 @@ At the time, the following functionality was implemented but not fully tested as
 * Support for the more cost effective STMicro L6470 dSPIN stepper driver. 
 * Support for german equatorial mounts
 * Three star alignment
+
+## User interface elements
+### Main screen
+![](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/mainscreen.jpg)
+Fig. 4: Main screen of TSC. Motion in four directions is carried out by pressing the four corresponding buttons; three speeds can be chosen. "Tracking" speed is sidereal speed, "Move" speed can be chosen freely, and GoTo speed can be chosen but not selected as it is only used during a GoTo - process. Current relative hour angle and declination are permamently displayed. During GoTo, the remaining time for the slew is also displayed. Tracking - compensation of Earth motion - can be started or stopped. "Emergency Stop" is a button that halts all drives immediately, and "Exit" terminates the program.
 
 
 
