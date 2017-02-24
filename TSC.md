@@ -1,4 +1,4 @@
-# TSC - an open control system for astronomical telescopes
+# TSC - an open control system for astronomical telescopes using a Rapberry Pi 3
 
 ## Design philosophy
 Two Stepper Control (TSC) is a software project for standalone control of astronomical telescopes. The basic design philosophy is that everything that is necessary for an amateur astronomers observing session is provided by a single hardware unit without additional cables, adapters, laptops, monitors and so on. These tasks include
