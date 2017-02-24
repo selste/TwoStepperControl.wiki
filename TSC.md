@@ -15,6 +15,9 @@ While TSC should be capable of driving a telescope by itself using a miniature c
 * a ST4 interface for using an external autoguiding software
 
 ## Required hardware
+![](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/tsc.jpg)
+Fig. 1: Current hardware for TSC, consisting of a Raspberry Pi 3 Model B, a USB 2.0 hub, two Phidget 1067 stepper controllers, a RS232 breakpit board, an Adafruit 5" HDMI touchscreen display and an internal 12V-5V step-down converter for supplying the Raspberry.
+
 For the time being, the basic hardware necessary to assemble a control unit consists of
 * a Raspberry Pi 3 Model B running Raspian Jessie
 * a powered USB 2 hub
