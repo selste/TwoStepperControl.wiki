@@ -10,7 +10,7 @@ Two Stepper Control (TSC) is a software project for standalone control of astron
 * support for a wireless handbox
 * sufficient power for large amateur telescopes in the 100 kg + class
 
-A youtube - video showing TSC moving a 12.5" telescope with approximately 80 kg optical tube assembly weight can be found under 
+A video showing TSC moving a 12.5" telescope with approximately 80 kg optical tube assembly weight can be found under [https://www.youtube.com/watch?v=UP_1_4hufko](https://www.youtube.com/watch?v=UP_1_4hufko).
 
 While TSC should be capable of driving a telescope by itself using a miniature computer (currently a Raspberry Pi 3 Model B), it also provides interfaces to external hardware. These include
 * a basic LX200 interface to communicate via the serial port with external planetarium programs such as Cartes du Ciel or CAA.
@@ -48,9 +48,10 @@ The development environment used is Qt 5.3.2 using C++ and the Qt-Creator IDE. F
 ## Current functionality
 At the time, the following functionality was implemented but not fully tested as far as autoguiding is concerned:
 * Equatorial fork mounts are currently supported.
-* Control of two bipolar stepper motors 
+* Control of two bipolar stepper motors.
 * Internal catalogs or user-edited observation lists; conversion to the current epoch is supported.
-* Support for basic LX 200 control using the standard RS232 serial protocol. Currently, Cartes du Ciel - Skychart - and Computer Aided Astronomy work both on LInux and WIndows platforms.
+* Full GoTo functionality; 2°/sec is a feasible speed for positioning.
+* Support for basic LX 200 control using the standard RS232 serial protocol. Currently, Cartes du Ciel - Skychart - and Computer Aided Astronomy work both on Linux and Windows platforms.
 * Support for a custom Bluetooth handbox for telescope control
 * Support for various cameras using the INDI-environment. Currently, only QHY cameras are supported. In this case, camera gain and exposure time can be 
 * ST 4 based guiding commands for using an external autoguiding program
@@ -64,5 +65,6 @@ At the time, the following functionality was implemented but not fully tested as
 * Support for the more cost effective STMicro L6470 dSPIN stepper driver. 
 * Support for german equatorial mounts
 * Three star alignment
+
 
 
