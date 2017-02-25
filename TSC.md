@@ -25,7 +25,7 @@ Fig. 2: Current hardware for TSC, consisting of a Raspberry Pi 3 Model B, a USB 
 Hardware can be bought from typical vendors like [Conrad](www.conrad.at), [Semaf](electronics.semaf.at), [EXP-Tech](www.exp-tech.de), [NoDNA](www.nodna.de), [Phidgets.com](www.phidgets.com), [Pimoroni](shop.pimoroni.com), [SparkFun](www.sparkfun.com), [AdaFruit](www.adafruit.com) or EBay. For the time being, the basic hardware necessary to assemble a control unit consists of
 * Raspberry Pi 3 Model B with 1 GB RAM (~45 €)
 * a powered USB 2 hub
-* a small wireless keyboard for basic parameter input.
+* a small wireless keyboard for basic parameter input. For operation, a keyboard is not necessary.
 * various HDMI and USB connector cables
 * a set of heatsinks for the Raspberry Pi (e.g. from [Pimoroni](https://shop.pimoroni.com/products/heatsink) or [Conrad](https://www.conrad.at/de/kuehlungs-kit-raspberry-pi-a-b-b-cubieboard-banana-pi-1267831.html)).
 * 16 GB SD Card - the software can be cloned onto this one by copying an image of Raspian running TSC, thus rendering installation of the software and the prerequisites really simple. Cost is ~10€.
