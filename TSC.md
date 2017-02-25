@@ -21,38 +21,25 @@ While TSC should be capable of driving a telescope by itself using a miniature c
 ![](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/tsc.jpg)
 Fig. 2: Current hardware for TSC, consisting of a Raspberry Pi 3 Model B, a USB 2.0 hub, two Phidget 1067 stepper controllers, a RS232 breakout board, an Adafruit 5" HDMI touchscreen display and an internal 12V-5V step-down converter for supplying the Raspberry.
 
-For the time being, the basic hardware necessary to assemble a control unit consists of
-* a Raspberry Pi 3 Model B running Raspian Jessie
+Hardware can be bought from typical vendors like [Conrad](www.conrad.at), [Semaf](electronics.semaf.at), [EXP-Tech](www.exp-tech.de), [NoDNA](www.nodna.de), [Phidgets.com](www.phidgets.com), [Pimoroni](shop.pimoroni.com), [SparkFun](www.sparkfun.com), [AdaFruit](www.adafruit.com) or EBay. For the time being, the basic hardware necessary to assemble a control unit consists of
+* Raspberry Pi 3 Model B with 1 GB RAM (~45 €)
 * a powered USB 2 hub
 * a small wireless keyboard for basic parameter input.
 * various HDMI and USB connector cables
 * a set of heatsinks for the Raspberry Pi (e.g. from [Pimoroni](https://shop.pimoroni.com/products/heatsink) or [Conrad](https://www.conrad.at/de/kuehlungs-kit-raspberry-pi-a-b-b-cubieboard-banana-pi-1267831.html)).
-* a 16 GB SD-Card
+* 16 GB SD Card - the software can be cloned onto this one by copying an image of Raspian running TSC, thus rendering installation of the software and the prerequisites really simple. Cost is ~10€.
 * a 5V fan for cooling the Raspberry Pi 3
-* two Phidget 1067 bipolar stepper controllers. Maximum voltage for the 1067 is 30 V DC, maximum current per coil is 4 A. This provides enough torque to drive even very heavy telescopes at the cost of a rather coarse subdivision of 16 microsteps. Details on the 1067 can be found under [http://www.phidgets.com/docs/1067_User_Guide](http://www.phidgets.com/docs/1067_User_Guide).
-* a sufficient power supply for the steppers (usually in the 12 V range) and a power supply capable of providing stable 5 V and at least 2 A for the Raspberry Pi 3. It makes sense to combine the power supplies, therefore a combination of a 12 V power supply in the range of 120 or more Watts and a powerful step down converter from 12 V to 5 V makes sense.
+* two Phidget 1067 bipolar stepper controllers. Maximum voltage for the 1067 is 30 V DC, maximum current per coil is 4 A. This provides enough torque to drive even very heavy telescopes at the cost of a rather coarse subdivision of 16 microsteps. Details on the 1067 can be found under [http://www.phidgets.com/docs/1067_User_Guide](http://www.phidgets.com/docs/1067_User_Guide). Available in Germany via [NoDNA](www.nodna.de), cost is about 200 € for both.
+* a sufficient power supply for the steppers (usually in the 12 V range) and a power supply capable of providing stable 5 V and at least 2 A for the Raspberry Pi 3. It makes sense to combine the power supplies, therefore a combination of a 12 V power supply in the range of 120 or more Watts and a powerful step down converter from 12 V to 5 V makes sense. A MeanWell RS-100-12 costs about 30€ on EBAy, and 12V-5V step-down buck converters are available on EBay for a few Euros.
+* Switches, cables, housings. Panel mount USB connectors like this one - [panel-mount USB](http://www.exp-tech.de/panel-mount-usb-cable-a-male-a-female) - are recommended.
 
 With this setup and a WLAN-connection, it is possible to operate TSC via  [VNC](https://en.wikipedia.org/wiki/Virtual_Network_Computing) on a cell phone or tablet (Fig. 2). However, TSC is more powerful than a standard telescope handbox, and in order to utilize these features, we recommend the additional use of 
-* a 5 - 7" touchscreen display; the minimum screen size is 800x480 pixels. Currently, an Adafruit 5" HDMI display ([Adafruit HDMI 5"](https://www.adafruit.com/products/2260)) or the [Official 7" Raspberry Pi Display](https://thepihut.com/products/official-raspberry-pi-7-touchscreen-display) are used. It is not recommended to use displays with smaller resolution.
-* an Arduino Uno compatible microcontroller and a HC-05 compatible bluetooth controller (to be found for instance here - [HC-05 supply](https://www.sgbotic.com/index.php?dispatch=products.view&product_id=1939)) for the handbox
+* a 5 - 7" touchscreen display; the minimum screen size is 800x480 pixels - [Adafruit](https://learn.adafruit.com/adafruit-5-800x480-tft-hdmi-monitor-touchscreen-backpack/raspberry-pi-config?view=all) or [Pi Display](https://www.adafruit.com/product/2718). Cost is ~ 80 €. It is not recommended to use displays with smaller resolution.
+* an Arduino Uno compatible microcontroller and a HC-05 compatible bluetooth controller (to be found for instance here - [HC-05 supply](https://www.sgbotic.com/index.php?dispatch=products.view&product_id=1939)) for the handbox, a housing and a 9V battery holder. 
 * a RS 232 interface for the Raspberry and a USB - RS232 converter for LX 200 operation; currently, this device from [Conrad](https://www.conrad.at/de/rs232-erweiterungs-platine-fuer-den-raspberry-pi-1337093.html) is used.
 
 ![Export of the TSC user interface to a smartphone via VNC.](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/tsc_vnc.jpg)
 Fig. 3: If a WLAN-connection is present, the graphical user interface of TSC can be transferred to a tablet or smartphone. A direct WiFi solution for cases where a WLAN is not available is possible but not yet implemented. The display in the background is a standard computer monitor connected to the Raspberry Pi via HDMI.
-
-## Parts list, hardware sources and installation
-Hardware can be bought from typical vendors like [Conrad](www.conrad.at), [Semaf](electronics.semaf.at), [EXP-Tech](www.exp-tech.de), [NoDNA](www.nodna.de), [Phidgets.com](www.phidgets.com), [Pimoroni](shop.pimoroni.com), [SparkFun](www.sparkfun.com), [AdaFruit](www.adafruit.com) or EBay.
-
-### Parts
-* Raspberry Pi 3 Model B with 1 GB RAM (~45 €)
-* 16 GB SD Card - the software can be cloned onto this one by copying an image of Raspian running TSC, thus rendering installation of the software and the prerequisites really simple. Cost is ~10€.
-* 800x480 display - [Adafruit](https://learn.adafruit.com/adafruit-5-800x480-tft-hdmi-monitor-touchscreen-backpack/raspberry-pi-config?view=all) or [Pi Display](https://www.adafruit.com/product/2718). Cost is ~ 80 €
-* A powerful 12 V power supply like the MeanWell RS-100-12 - costs about 30€ on EBay.
-* A sufficient step-down buck converter from 12V to 5 V for powering a fan, the Raspberry Pi and a USB hub. Available on EBay for little money.
-* An active USB hub with at least 4 connectors - availabe for a few € ...
-* A RS232 interface for the Raspberry Pi - currently I used this one from  [Conrad](https://www.conrad.at/de/rs232-erweiterungs-platine-fuer-den-raspberry-pi-1337093.html). It still needs a Nullmodem cable and a USB-RS232 converter. More sophisticated ones directly connecting to USB are available and will be used in the future.
-* 2 Phidget 1067 controller boards - [Phidgert 1067](https://nodna.de/PhidgetStepper-Bipolar-HC_1). Cost is about 200 €
-* Switches, cables, housings. Panel mount USB connectors like this one - [panel-mount USB](http://www.exp-tech.de/panel-mount-usb-cable-a-male-a-female) - are recommended.
 
 ## Technical details
 Using the Phidget 1067 boards, TSC can operate two bipolar stepper motors independently with an operating voltage of up to 30 V DC and a maximum coil current of 4 A. Microstepping mode is limited to 1/16 step using this controller. Independent controller boards are necessary as a Raspberry Pi does not feature a real-time operating system, therefore it cannot provide switching pulses to the driver of a stepper. Rather than that, the driver boards are connected via a serial connection (in the case of the Phidget 1067, this is USB 2.0), and basic parameters - the number of steps, the acceleration and the final velocity of the rotation motion - are provided to a separate microcontroller on board of the Phidget 1067.
@@ -105,4 +92,6 @@ Fig. 9: By clicking on the approximate position of the guidestar, this region of
 
 ![](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/guide3.jpg)
 Fig. 10: By confirming the guidestar, some simple image processing techniques are employed. The intensity threshold sets all pixels below a certain intensity to zero while maintaining the gray values above the threshold. Brightness and contrast can be adjusted. A 3x3 median filter removes hotpixels and other salt-and-pepper noise. The center of gravity of the guidestar is then computed. The field-of-view - the region of interest around the guidestar - can be halved or doubled if necessary.
+
+
 
