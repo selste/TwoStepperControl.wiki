@@ -103,3 +103,10 @@ Fig. 12: In guiding mode, deviations from the initial position of the guidestar 
 ![](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/param.jpg)
 Fig. 13: The dialogue for setting parameters. Above all, the number of worm teeth, the ratio of a planetary gear and an additional gear (such as a pulley) can be stored here. The sidereal speed for each drive is computed accordingly, and it is possible to set the acceleration and maximum coil current for the drives. These settings are also stored in a readable preference file called "TSC_Preferences.tsp". The CCD-camera parameters are also retrieved here from the INDI server. A checkbox allows for switching the direction of the RA-drive if one is located on the southern hemisphere.
 
+## Appendix - The Bluetooth-handbox
+In darkness, touchscreens are cumbersome. A handbox with physical switches is in my opinion preferrable. Using an Arduino and a HC-05 Bluetooth module, the following circuit can easily be realized:
+
+![](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/schematic_handbox.jpg)
+Fig. 14: Schematic for the Bluetooth - handbox shown in Fig. 7. Four directions can be selected, and it is possible to choose between tracking (=sidereal) and faster motion speeds.
+
+A sketch for the Arduino named "sketch_handbox_TSC.ino" can be found in the repository. However, it is also necessary to setup the HC-05 and the Raspberry Pi; for this purpose, a second sketch "sketch_HC05_setup.ino" needs to be uploaded. 
