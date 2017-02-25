@@ -113,11 +113,16 @@ A sketch for the Arduino named "sketch_handbox_TSC.ino" can be found in the repo
 
 For setup, the HC-05 “STATE” has to be connected to 5V. The sketch “sketch_HC05_setup.ino” is used to configure the HC-05. CR/LF have to be enabled for communicating via the serial interface.
 Send the following commands:
-*AT+NAME:TSC
-*AT+ADDR? gives the MAC address of the device – write it down!
-*AT+UART:9600,1,0 sets the communication parameters
-*AT+ROLE: 0 makes the device a slave
-*Disconnect the wire from 5V to the STATE pin.
+
+1. AT+NAME:TSC
+
+2. AT+ADDR? gives the MAC address of the device – write it down!
+
+3. AT+UART:9600,1,0 sets the communication parameters
+
+4. AT+ROLE: 0 makes the device a slave
+
+Disconnect the wire from 5V to the STATE pin.
 
 Make sure that Bluez is downloaded - https://learn.adafruit.com/install-bluez-on-the-raspberry-pi/installation 
 Write a file rfcomm.conf in /etc/bluetooth; it should read:
