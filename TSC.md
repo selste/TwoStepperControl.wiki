@@ -105,7 +105,7 @@ Fig. 13: The dialogue for setting parameters. Above all, the number of worm teet
 
 ## Appendix - The Bluetooth-handbox
 In darkness, touchscreens are cumbersome. A handbox with physical switches is in my opinion preferrable. Using an Arduino and a HC-05 Bluetooth module, the following circuit can easily be realized:
-![](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/schematic_handbox.jpg)
+
 Fig. 14: Schematic for the Bluetooth - handbox shown in Fig. 7. Four directions can be selected, and it is possible to choose between tracking (=sidereal) and faster motion speeds.
 
 A sketch for the Arduino named "sketch_handbox_TSC.ino" can be found in the repository. However, it is also necessary to setup the HC-05 and the Raspberry Pi; for this purpose, a second sketch "sketch_HC05_setup.ino" needs to be uploaded. I follow the instructions from [HC 05 setup](https://myraspberryandme.wordpress.com/2013/11/20/bluetooth-serial-communication-with-hc-05/).
