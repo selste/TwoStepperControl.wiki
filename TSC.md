@@ -155,3 +155,5 @@ Upload sketch_handbox_TSC.ino to the Arduino and try to pair the HC05 by using t
 ## Appendix - ST 4
 ST 4 command can be read via the GPIO-pins of the Raspberry Pi. The following table gives the pinout necessary:
 ![](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/st4.jpg)
+
+![](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/st4_pinout.jpg)
