@@ -99,5 +99,6 @@ Fig. 11: In order to determine the relative orientation of the camera relative t
 ![](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/guide5.jpg)
 Fig. 12: In guiding mode, deviations from the initial position of the guidestar are compensated for photographic exposure. It has to be stated that this feature is not fully tested yet. 
 
-
+![](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/param.jpg)
+Fig. 13: The dialogue for setting parameters. Above all, the number of worm teeth, the ratio of a planetary gear and an additional gear (such as a pulley) can be stored here. The sidereal speed for each drive is computed accordingly, and it is possible to set the acceleration and maximum coil current for the drives. These settings are also stored in a readable preference file called "TSC_Preferences.tsp". The CCD-camera parameters are also retrieved here from the INDI server. A checkbox allows for switching the direction of the RA-drive if one is located on the southern hemisphere.
 
