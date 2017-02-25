@@ -148,6 +148,7 @@ Write a file rfcomm.conf in /etc/bluetooth; it should read:
 10. `comment "TSC";`
 
 11. `}`
+
 Write a file “pincodes” in “/var/lib/bluetooth/xx:xx:xx:xx:xx:xx/” where the PIN code of the HC05 is stored; this is usually 1234, it can be edited in setup, but this is default.
 
 Upload sketch_handbox_TSC.ino to the Arduino and try to pair the HC05 by using the BT-tool of Raspian … it should work now.
@@ -164,12 +165,13 @@ In the working directory, a folder "Catalogs" is found; one can design a custom 
 * Epoch in the first cell of the second row.
 * Constellation, Object name, RA hour, RA minute, RA second, sign of the declination, declination degrees, declination minutes, declination seconds.
 * Example (start of the Messier list):
-110,,,,,,,,
 
-2000,,,,,,,,
+`110,,,,,,,,`
 
-Taurus,Messier 1,5,34,30,+,22,1,0
+`2000,,,,,,,,`
 
-Aquarius,Messier 2,21,33,30,-,0,49,0
+`Taurus,Messier 1,5,34,30,+,22,1,0`
+
+`Aquarius,Messier 2,21,33,30,-,0,49,0`
 
 and so on...
