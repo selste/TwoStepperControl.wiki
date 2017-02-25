@@ -121,16 +121,27 @@ Send the following commands:
 
 Make sure that Bluez is downloaded - https://learn.adafruit.com/install-bluez-on-the-raspberry-pi/installation 
 Write a file rfcomm.conf in /etc/bluetooth; it should read:
+
 1. `rfcomm0 {`
+
 2. `# Automatically bind the device at startup`
+
 3. `bind yes;`
+
 4. `# Bluetooth address of the device`
+
 5. `device 98:D3:31:FB:2A:8C`
+
 6. `#  your MAC address for the HC05 should go here!`
+
 7. `# RFCOMM channel for the connection`
+
 8. `channel 1;`
+
 9. `# Description of the connection`
+
 10. `comment "TSC";`
+
 11. `}`
 Write a file “pincodes” in “/var/lib/bluetooth/xx:xx:xx:xx:xx:xx/” where the PIN code of the HC05 is stored; this is usually 1234, it can be edited in setup, but this is default.
 
