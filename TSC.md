@@ -103,7 +103,7 @@ Fig. 12: In guiding mode, deviations from the initial position of the guidestar 
 ![](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/param.jpg)
 Fig. 13: The dialogue for setting parameters. Above all, the number of worm teeth, the ratio of a planetary gear and an additional gear (such as a pulley) can be stored here. The sidereal speed for each drive is computed accordingly, and it is possible to set the acceleration and maximum coil current for the drives. These settings are also stored in a readable preference file called "TSC_Preferences.tsp". The CCD-camera parameters are also retrieved here from the INDI server. A checkbox allows for switching the direction of the RA-drive if one is located on the southern hemisphere.
 
-## Appendix - The Bluetooth-handbox
+## Appendix - The Bluetooth-Handbox
 In darkness, touchscreens are cumbersome. A handbox with physical switches is in my opinion preferrable. Using an Arduino and a HC-05 Bluetooth module, the following circuit can easily be realized:
 
 ![](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/hbox-schematic.jpg)
@@ -157,3 +157,19 @@ ST 4 command can be read via the GPIO-pins of the Raspberry Pi. The following ta
 ![](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/st4.jpg)
 
 ![](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/st4_pinout.jpg)
+
+## Appendix - Custom catalog files
+In the working directory, a folder "Catalogs" is found; one can design a custom catalog using a spreadsheet program. The files are to be saves as .csv files but need  to be renamed to the ending .tsc afterwards and put in the "Catalogs" folder. The format is rather simple:
+* Number of entries in the first cell of the first row.
+* Epoch in the first cell of the second row.
+* Constellation, Object name, RA hour, RA minute, RA second, sign of the declination, declination degrees, declination minutes, declination seconds.
+* Example (start of the Messier list):
+110,,,,,,,,
+
+2000,,,,,,,,
+
+Taurus,Messier 1,5,34,30,+,22,1,0
+
+Aquarius,Messier 2,21,33,30,-,0,49,0
+
+and so on...
