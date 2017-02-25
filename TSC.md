@@ -105,8 +105,32 @@ Fig. 13: The dialogue for setting parameters. Above all, the number of worm teet
 
 ## Appendix - The Bluetooth-handbox
 In darkness, touchscreens are cumbersome. A handbox with physical switches is in my opinion preferrable. Using an Arduino and a HC-05 Bluetooth module, the following circuit can easily be realized:
-
 ![](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/schematic_handbox.jpg)
 Fig. 14: Schematic for the Bluetooth - handbox shown in Fig. 7. Four directions can be selected, and it is possible to choose between tracking (=sidereal) and faster motion speeds.
 
-A sketch for the Arduino named "sketch_handbox_TSC.ino" can be found in the repository. However, it is also necessary to setup the HC-05 and the Raspberry Pi; for this purpose, a second sketch "sketch_HC05_setup.ino" needs to be uploaded. 
+A sketch for the Arduino named "sketch_handbox_TSC.ino" can be found in the repository. However, it is also necessary to setup the HC-05 and the Raspberry Pi; for this purpose, a second sketch "sketch_HC05_setup.ino" needs to be uploaded. I follow the instructions from [HC 05 setup](https://myraspberryandme.wordpress.com/2013/11/20/bluetooth-serial-communication-with-hc-05/).
+
+For setup, the HC-05 “STATE” has to be connected to 5V. The sketch “sketch_HC05_setup.ino” is used to configure the HC-05. CR/LF have to be enabled for communicating via the serial interface.
+Send the following commands:
+*AT+NAME:TSC
+*AT+ADDR? gives the MAC address of the device – write it down!
+*AT+UART:9600,1,0 sets the communication parameters
+*AT+ROLE: 0 makes the device a slave
+*Disconnect the wire from 5V to the STATE pin.
+
+Make sure that Bluez is downloaded - https://learn.adafruit.com/install-bluez-on-the-raspberry-pi/installation 
+Write a file rfcomm.conf in /etc/bluetooth; it should read:
+`rfcomm0 {`
+`# Automatically bind the device at startup`
+`bind yes;`
+`# Bluetooth address of the device`
+`device 98:D3:31:FB:2A:8C`
+`#  your MAC address for the HC05 should go here!`
+`# RFCOMM channel for the connection`
+`channel 1;`
+`# Description of the connection`
+`comment "TSC";`
+`}`
+Write a file “pincodes” in “/var/lib/bluetooth/xx:xx:xx:xx:xx:xx/” where the PIN code of the HC05 is stored; this is usually 1234, it can be edited in setup, but this is default.
+
+Upload sketch_handbox_TSC.ino to the Arduino and try to pair the HC05 by using the BT-tool of Raspian … it should work now.
