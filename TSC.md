@@ -70,6 +70,7 @@ At the time, the following functionality was implemented but not fully tested as
 * Support for german equatorial mounts
 * Three star alignment
 * Support for high-precision internal clocks
+* Encoder support for monitoring drive operation.
 
 ## User interface elements
 ### Main screen
