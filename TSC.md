@@ -160,7 +160,7 @@ ST 4 command can be read via the GPIO-pins of the Raspberry Pi. The following ta
 ![](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/st4_pinout.jpg)
 
 ## Appendix - Custom catalog files
-In the working directory, a folder "Catalogs" is found; one can design a custom catalog using a spreadsheet program. The files are to be saves as .csv files but need  to be renamed to the ending .tsc afterwards and put in the "Catalogs" folder. The format is rather simple:
+In the working directory, a folder "Catalogs" is found; one can design a custom catalog using a spreadsheet program. The files are to be saved as .csv files but need to be renamed to the ending .tsc afterwards and put in the "Catalogs" folder. The format is rather simple:
 * Number of entries in the first cell of the first row.
 * Epoch in the first cell of the second row.
 * Constellation, Object name, RA hour, RA minute, RA second, sign of the declination, declination degrees, declination minutes, declination seconds.
