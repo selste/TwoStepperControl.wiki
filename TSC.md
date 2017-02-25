@@ -46,7 +46,13 @@ Hardware can be bought from typical vendors like [Conrad](www.conrad.at), [Semaf
 ### Parts
 * Raspberry Pi 3 Model B with 1 GB RAM (~45 €)
 * 16 GB SD Card - the software can be cloned onto this one by copying an image of Raspian running TSC, thus rendering installation of the software and the prerequisites really simple. Cost is ~10€.
-* 800x480 display - [Adafruit](https://learn.adafruit.com/adafruit-5-800x480-tft-hdmi-monitor-touchscreen-backpack/raspberry-pi-config?view=all)  or 
+* 800x480 display - [Adafruit](https://learn.adafruit.com/adafruit-5-800x480-tft-hdmi-monitor-touchscreen-backpack/raspberry-pi-config?view=all) or [Pi Display](https://www.adafruit.com/product/2718). Cost is ~ 80 €
+* A powerful 12 V power supply like the MeanWell RS-100-12 - costs about 30€ on EBay.
+* A sufficient step-down buck converter from 12V to 5 V for powering a fan, the Raspberry Pi and a USB hub. Available on EBay for little money.
+* An active USB hub with at least 4 connectors - availabe for a few € ...
+* A RS232 interface for the Raspberry Pi - currently I used this one from  [Conrad](https://www.conrad.at/de/rs232-erweiterungs-platine-fuer-den-raspberry-pi-1337093.html). It still needs a Nullmodem cable and a USB-RS232 converter. More sophisticated ones directly connecting to USB are available and will be used in the future.
+* 2 Phidget 1067 controller boards - [Phidgert 1067](https://nodna.de/PhidgetStepper-Bipolar-HC_1). Cost is about 200 €
+* Switches, cables, housings. Panel mount USB connectors like this one - [panel-mount USB](http://www.exp-tech.de/panel-mount-usb-cable-a-male-a-female) - are recommended.
 
 ## Technical details
 Using the Phidget 1067 boards, TSC can operate two bipolar stepper motors independently with an operating voltage of up to 30 V DC and a maximum coil current of 4 A. Microstepping mode is limited to 1/16 step using this controller. Independent controller boards are necessary as a Raspberry Pi does not feature a real-time operating system, therefore it cannot provide switching pulses to the driver of a stepper. Rather than that, the driver boards are connected via a serial connection (in the case of the Phidget 1067, this is USB 2.0), and basic parameters - the number of steps, the acceleration and the final velocity of the rotation motion - are provided to a separate microcontroller on board of the Phidget 1067.
@@ -75,6 +81,7 @@ At the time, the following functionality was implemented but not fully tested as
 * Support for the more cost effective STMicro L6470 dSPIN stepper driver. 
 * Support for german equatorial mounts
 * Three star alignment
+* Support for high-precision internal clocks
 
 ## User interface elements
 ### Main screen
@@ -89,3 +96,13 @@ Fig. 6: Dialogue for various interfaces; the serial interface for basic LX200 co
 
 ![](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/handbox.jpg)
 Fig. 7: The handbox for TSC. It features a simple board with four switches and one speed selection knob. The switch states are read by an Arduino which conveys the actural command via Bluetooth to TSC. The hand box is driven by a 9V battery. A detailed description of the board schematic and the Arduino sketch can be found in the appendix.
+
+![](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/guide1.jpg)
+Fig. 8: The first dialog for guiding. Continuous acquisition of images from the autoguiding camera can be started here. If supported, gain and exposure time are also set and the focal length of the guidescope is also stored here. The images can be saved as JPG data if the checkbox in the lower part of the dialog is activated.
+
+![](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/guide2.jpg)
+Fig. 9: By clicking on the approximate position of the guidestar, this region of interest is selected.
+
+![](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/guide3.jpg)
+Fig. 10: By confirming the guidestar, some simple image processing techniques are employed. The intensity threshold sets all pixels below a certain intensity to zero while maintaining the gray values above the threshold. Brightness and contrast can be adjusted. A 3x3 median filter removes hotpixels and other salt-and-pepper noise. The center of gravity of the guidestar is then computed. The field-of-view - the region of interest around the guidestar - can be halved or doubled if necessary.
+
