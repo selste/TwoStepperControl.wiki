@@ -146,3 +146,7 @@ Write a file rfcomm.conf in /etc/bluetooth; it should read:
 Write a file “pincodes” in “/var/lib/bluetooth/xx:xx:xx:xx:xx:xx/” where the PIN code of the HC05 is stored; this is usually 1234, it can be edited in setup, but this is default.
 
 Upload sketch_handbox_TSC.ino to the Arduino and try to pair the HC05 by using the BT-tool of Raspian … it should work now.
+
+## Appendix - ST 4
+ST 4 command can be read via the GPIO-pins of the Raspberry Pi. The following table gives the pinout necessary:
+![](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/st4.jpg)
