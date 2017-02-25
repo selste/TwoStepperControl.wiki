@@ -93,5 +93,11 @@ Fig. 9: By clicking on the approximate position of the guidestar, this region of
 ![](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/guide3.jpg)
 Fig. 10: By confirming the guidestar, some simple image processing techniques are employed. The intensity threshold sets all pixels below a certain intensity to zero while maintaining the gray values above the threshold. Brightness and contrast can be adjusted. A 3x3 median filter removes hotpixels and other salt-and-pepper noise. The center of gravity of the guidestar is then computed. The field-of-view - the region of interest around the guidestar - can be halved or doubled if necessary.
 
+![](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/guide4.jpg)
+Fig. 11: In order to determine the relative orientation of the camera relative to the coordinate system of the mount, the system is calibrated. Five repeated motions in RA-direction are carried out in order to determine the relative angle of the camera and mount coordinate system. Declination backlash is also determined. A dialogue box keeps the user updated on calibration progress.
+
+![](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/guide5.jpg)
+Fig. 12: In guiding mode, deviations from the initial position of the guidestar are compensated for photographic exposure. It has to be stated that this feature is not fully tested yet. 
+
 
 
