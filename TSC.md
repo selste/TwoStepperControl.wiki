@@ -1,7 +1,7 @@
 # TSC - an open control system for astronomical telescopes using a Rapberry Pi 3
 
 ## Design philosophy
-Two Stepper Control (TSC) is a software project for standalone control of astronomical telescopes. The basic design philosophy is that everything that is necessary for an amateur astronomers observing session is provided by a single hardware unit without additional cables, adapters, laptops, monitors and so on. These tasks include
+Two Stepper Control (TSC) is a software project for standalone control of astronomical telescopes. It is open source and I do intend to make an enterprise. The basic design philosophy is that everything that is necessary for an amateur astronomers observing session is provided by a single hardware unit without additional cables, adapters, laptops, monitors and so on. These tasks include
 * compensation of the Earth's motion
 * positioning in accordance to a given set of celestial coordinates based on internal catalogues or observation lists
 * parametrization of different mounts for different gears, worms and currents
@@ -40,7 +40,15 @@ With this setup and a WLAN-connection, it is possible to operate TSC via  [VNC](
 ![Export of the TSC user interface to a smartphone via VNC.](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/tsc_vnc.jpg)
 Fig. 3: If a WLAN-connection is present, the graphical user interface of TSC can be transferred to a tablet or smartphone. A direct WiFi solution for cases where a WLAN is not available is possible but not yet implemented. The display in the background is a standard computer monitor connected to the Raspberry Pi via HDMI.
 
-##  Technical details
+## Parts list, hardware sources and installation
+Hardware can be bought from typical vendors like [Conrad](www.conrad.at), [Semaf](electronics.semaf.at), [EXP-Tech](www.exp-tech.de), [NoDNA](www.nodna.de), [Phidgets.com](www.phidgets.com), [Pimoroni](shop.pimoroni.com), [SparkFun](www.sparkfun.com), [AdaFruit](www.adafruit.com) or EBay.
+
+### Parts
+* Raspberry Pi 3 Model B with 1 GB RAM (~45 €)
+* 16 GB SD Card - the software can be cloned onto this one by copying an image of Raspian running TSC, thus rendering installation of the software and the prerequisites really simple. Cost is ~10€.
+* 800x480 display - [Adafruit](https://learn.adafruit.com/adafruit-5-800x480-tft-hdmi-monitor-touchscreen-backpack/raspberry-pi-config?view=all)  or 
+
+## Technical details
 Using the Phidget 1067 boards, TSC can operate two bipolar stepper motors independently with an operating voltage of up to 30 V DC and a maximum coil current of 4 A. Microstepping mode is limited to 1/16 step using this controller. Independent controller boards are necessary as a Raspberry Pi does not feature a real-time operating system, therefore it cannot provide switching pulses to the driver of a stepper. Rather than that, the driver boards are connected via a serial connection (in the case of the Phidget 1067, this is USB 2.0), and basic parameters - the number of steps, the acceleration and the final velocity of the rotation motion - are provided to a separate microcontroller on board of the Phidget 1067.
 
 However, the usage of other stepper controller boards is feasible; a particularly interesting system is based on the STMicro L6470 dSPIN controller, for instance available from [SparkFun](https://www.sparkfun.com/products/13752) - it provides only 3A current but can provide microstepping down to 1/128 step, and it communicates via SPI, a serial protocol also available on the Raspberry Pi.
