@@ -23,7 +23,7 @@ While TSC should be capable of driving a telescope by itself using a miniature c
 ![](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/tsc.jpg)
 Fig. 2: Current hardware for TSC, consisting of a Raspberry Pi 3 Model B, a USB 2.0 hub, two Phidget 1067 stepper controllers, a RS232 breakout board, an Adafruit 5" HDMI touchscreen display and an internal 12V-5V step-down converter for supplying the Raspberry.
 
-Hardware can be bought from typical vendors like [Conrad](www.conrad.at), [Semaf](electronics.semaf.at), [EXP-Tech](www.exp-tech.de), [NoDNA](www.nodna.de), [Phidgets.com](www.phidgets.com), [Pimoroni](shop.pimoroni.com), [SparkFun](www.sparkfun.com), [AdaFruit](www.adafruit.com) or EBay. For the time being, the basic hardware necessary to assemble a control unit consists of
+Hardware can be bought from typical vendors like [Conrad](http://www.conrad.at), [Semaf](http://electronics.semaf.at), [EXP-Tech](http://www.exp-tech.de), [NoDNA](http://www.nodna.de), [Phidgets.com](http://www.phidgets.com), [Pimoroni](http://shop.pimoroni.com), [SparkFun](http://www.sparkfun.com), [AdaFruit](http://www.adafruit.com) or EBay. For the time being, the basic hardware necessary to assemble a control unit consists of
 * Raspberry Pi 3 Model B with 1 GB RAM (~45 €)
 * a powered USB 2 hub
 * a small wireless keyboard for basic parameter input. For operation, a keyboard is not necessary.
