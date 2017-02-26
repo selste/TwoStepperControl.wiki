@@ -83,32 +83,33 @@ Fig. 5: Screen showing internal catalogues of TSC. The files can be assembled by
 ![](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/interfaces.jpg)
 Fig. 6: Dialogue for various interfaces; the serial interface for basic LX200 communication can be opened here. It allow for controlling TSC over a RS 232 connection via an external planetarium program like Cartes du Ciel. It is possible to report the position of the telescope to the planetarium program in two formats; LX200 knows either a precise format ("HH:MM.T"  - the simple format - or "HH:MM:TT", the exact format). The data sent to and from the planetarium program can be logged, and the received coordinates - right ascension and declination - are also displayed. The custom handbox (see also Fig. 7 and the appendix for a more precise description) connects itself via Bluetooth. The MAC address of the Bluetooth adapter can be stored, and the port for Bluetooth-communication can be restarted if a connection cannot be established. A local INDI-server supporting image acquisition from a CCD-camera can also be started. Once the server process is running, it is possible to connect to the INDI server and to acquire images. Messages from the server are displayed as well. And finally, an external autoguiding program connected to the GPIO-ports of the raspberry can be used for guiding astronomical images.
 
-![](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/handbox.jpg)
-Fig. 7: The handbox for TSC. It features a simple board with four switches and one speed selection knob. The switch states are read by an Arduino which conveys the actural command via Bluetooth to TSC. The hand box is driven by a 9V battery. A detailed description of the board schematic and the Arduino sketch can be found in the appendix.
-
 ![](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/guide1.jpg)
-Fig. 8: The first dialog for guiding. Continuous acquisition of images from the autoguiding camera can be started here. If supported, gain and exposure time are also set and the focal length of the guidescope is also stored here. The images can be saved as JPG data if the checkbox in the lower part of the dialog is activated.
+Fig. 7: The first dialog for guiding. Continuous acquisition of images from the autoguiding camera can be started here. If supported, gain and exposure time are also set and the focal length of the guidescope is also stored here. The images can be saved as JPG data if the checkbox in the lower part of the dialog is activated.
 
 ![](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/guide2.jpg)
-Fig. 9: By clicking on the approximate position of the guidestar, this region of interest is selected.
+Fig. 8: By clicking on the approximate position of the guidestar, this region of interest is selected.
 
 ![](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/guide3.jpg)
-Fig. 10: By confirming the guidestar, some simple image processing techniques are employed. The intensity threshold sets all pixels below a certain intensity to zero while maintaining the gray values above the threshold. Brightness and contrast can be adjusted. A 3x3 median filter removes hotpixels and other salt-and-pepper noise. The center of gravity of the guidestar is then computed. The field-of-view - the region of interest around the guidestar - can be halved or doubled if necessary.
+Fig. 9: By confirming the guidestar, some simple image processing techniques are employed. The intensity threshold sets all pixels below a certain intensity to zero while maintaining the gray values above the threshold. Brightness and contrast can be adjusted. A 3x3 median filter removes hotpixels and other salt-and-pepper noise. The center of gravity of the guidestar is then computed. The field-of-view - the region of interest around the guidestar - can be halved or doubled if necessary.
 
 ![](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/guide4.jpg)
-Fig. 11: In order to determine the relative orientation of the camera relative to the coordinate system of the mount, the system is calibrated. Five repeated motions in RA-direction are carried out in order to determine the relative angle of the camera and mount coordinate system. Declination backlash is also determined. A dialogue box keeps the user updated on calibration progress.
+Fig. 10: In order to determine the relative orientation of the camera relative to the coordinate system of the mount, the system is calibrated. Five repeated motions in RA-direction are carried out in order to determine the relative angle of the camera and mount coordinate system. Declination backlash is also determined. A dialogue box keeps the user updated on calibration progress.
 
 ![](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/guide5.jpg)
-Fig. 12: In guiding mode, deviations from the initial position of the guidestar are compensated for photographic exposure. It has to be stated that this feature is not fully tested yet. 
+Fig. 11: In guiding mode, deviations from the initial position of the guidestar are compensated for photographic exposure. It has to be stated that this feature is not fully tested yet. 
 
 ![](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/param.jpg)
-Fig. 13: The dialogue for setting parameters. Above all, the number of worm teeth, the ratio of a planetary gear and an additional gear (such as a pulley) can be stored here. The sidereal speed for each drive is computed accordingly, and it is possible to set the acceleration and maximum coil current for the drives. These settings are also stored in a readable preference file called "TSC_Preferences.tsp". The CCD-camera parameters are also retrieved here from the INDI server. A checkbox allows for switching the direction of the RA-drive if one is located on the southern hemisphere.
+Fig. 12: The dialogue for setting parameters. Above all, the number of worm teeth, the ratio of a planetary gear and an additional gear (such as a pulley) can be stored here. The sidereal speed for each drive is computed accordingly, and it is possible to set the acceleration and maximum coil current for the drives. These settings are also stored in a readable preference file called "TSC_Preferences.tsp". The CCD-camera parameters are also retrieved here from the INDI server. A checkbox allows for switching the direction of the RA-drive if one is located on the southern hemisphere.
 
 ## Appendix - The Bluetooth-Handbox
+
+![](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/handbox.jpg)
+Fig. 13: The handbox for TSC. It features a simple board with four switches and one speed selection knob. The switch states are read by an Arduino which conveys the actural command via Bluetooth to TSC. The hand box is driven by a 9V battery. A detailed description of the board schematic and the Arduino sketch can be found in the appendix.
+
 In darkness, touchscreens are cumbersome. A handbox with physical switches is in my opinion preferrable. Using an Arduino and a HC-05 Bluetooth module, the following circuit can easily be realized:
 
 ![](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/hbox-schematic.jpg)
-Fig. 14: Schematic for the Bluetooth - handbox shown in Fig. 7. Four directions can be selected, and it is possible to choose between tracking (=sidereal) and faster motion speeds.
+Fig. 14: Schematic for the Bluetooth - handbox shown in Fig. 13. Four directions can be selected, and it is possible to choose between tracking (=sidereal) and faster motion speeds.
 
 A sketch for the Arduino named "sketch_handbox_TSC.ino" can be found in the repository. However, it is also necessary to setup the HC-05 and the Raspberry Pi; for this purpose, a second sketch "sketch_HC05_setup.ino" needs to be uploaded. I follow the instructions from [HC 05 setup](https://myraspberryandme.wordpress.com/2013/11/20/bluetooth-serial-communication-with-hc-05/).
 
