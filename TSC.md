@@ -103,7 +103,7 @@ Fig. 12: The dialogue for setting parameters. Above all, the number of worm teet
 
 ## Appendix - The Bluetooth-Handbox
 
-![](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/handbox.jpg)
+
 Fig. 13: The handbox for TSC. It features a simple board with four switches and one speed selection knob. The switch states are read by an Arduino which conveys the actural command via Bluetooth to TSC. The hand box is driven by a 9V battery. A detailed description of the board schematic and the Arduino sketch can be found in the appendix.
 
 In darkness, touchscreens are cumbersome. A handbox with physical switches is in my opinion preferrable. Using an Arduino and a HC-05 Bluetooth module, the following circuit can easily be realized:
