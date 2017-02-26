@@ -180,7 +180,7 @@ In the working directory, a folder "Catalogs" is found; one can design a custom 
 
 and so on...
 
-## Wiring the components
+## Appendix - Wiring the components
 ![](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/CompWiring.jpg)
 
 Fig. 15: A gross wiring diagram of the single components of TSC. Basically, 12 V are supplied to the stepper boards, and the remainder is on 5V. Take care that all supply lines are connected in parallel.
