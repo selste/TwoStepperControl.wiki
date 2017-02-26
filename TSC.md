@@ -12,6 +12,7 @@ Two Stepper Control (TSC) is a software project for standalone control of astron
 * sufficient power for large amateur telescopes in the 100 kg + class
 
 ![](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/development_stage.jpg)
+
 Fig. 1: A very early version of TSC driving the authors 12.5" f/4 Houghton telescope. The optical tube assembly weights approximately 80 kg, and all mobile parts of the mount have a total weight of more than 350 kg. A video showing TSC moving this telescope can be found under [https://www.youtube.com/watch?v=UP_1_4hufko](https://www.youtube.com/watch?v=UP_1_4hufko).
 
 While TSC should be capable of driving a telescope by itself using a miniature computer (currently a Raspberry Pi 3 Model B), it also provides interfaces to external hardware. These include
@@ -104,6 +105,7 @@ Fig. 12: The dialogue for setting parameters. Above all, the number of worm teet
 ## Appendix - The Bluetooth-Handbox
 
 ![](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/handbox.jpg)
+
 Fig. 13: The handbox for TSC. It features a simple board with four switches and one speed selection knob. The switch states are read by an Arduino which conveys the actural command via Bluetooth to TSC. The hand box is driven by a 9V battery. A detailed description of the board schematic and the Arduino sketch can be found in the appendix.
 
 In darkness, touchscreens are cumbersome. A handbox with physical switches is in my opinion preferrable. Using an Arduino and a HC-05 Bluetooth module, the following circuit can easily be realized:
