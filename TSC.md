@@ -52,11 +52,11 @@ The development environment used is Qt 5.3.2 using C++ and the Qt-Creator IDE. F
 
 ## Current functionality
 At the time, the following functionality was implemented but not fully tested as far as autoguiding is concerned:
-* Equatorial fork mounts are currently supported.
+* Equatorial fork mounts are currently supported. Under windows, the Advanced LX200 ASCOM driver is supported and provides support for GoTo in German equatorial mounts. The driver can be found here: [Advanced LX200 ASCOM driver](https://pixelstelescopes.wordpress.com/advanced-lx200/)
 * Control of two bipolar stepper motors.
 * Internal catalogs or user-edited observation lists; conversion to the current epoch is supported.
 * Full GoTo functionality; 2°/sec is a feasible speed for positioning.
-* Support for basic LX 200 control using the standard RS232 serial protocol. Currently, Cartes du Ciel - Skychart - and Computer Aided Astronomy work both on Linux and Windows platforms.
+* Support for basic LX 200 control using the standard RS232 serial protocol as well as the Advanced LX200 ASCOM driver. 
 * Support for a custom Bluetooth handbox for telescope control
 * Support for various cameras using the INDI-environment. Currently, only QHY cameras are supported. In this case, camera gain and exposure time can be 
 * ST 4 based guiding commands for using an external autoguiding program
@@ -64,11 +64,14 @@ At the time, the following functionality was implemented but not fully tested as
 * Free parametrisation of motor current, gears, worm wheels
 * Inversion of guiding direction for use on the southern hemisphere
  
+
+
 ## Future updates
 * Full ASCOM or INDI support for LX200 commands deployed form other software systems such as Stellarium.
 * Support for more cameras available via INDI. Theoretically, drivers for Apogee, ATIK, FLI, I-Nova, Imaging Source, Meade DSI, Moravian, QHY, QSI, SBIG, Starlight Express, ZW Optics ASI and standard webcams are available but were not tested yet.
 * Support for the more cost effective STMicro L6470 dSPIN stepper driver. 
-* Support for german equatorial mounts
+* Direct support for german equatorial mounts without utilizing ASCOM functionality.
+* Support for handbox operation from ASCOM.
 * Three star alignment
 * Support for high-precision internal clocks
 * Encoder support for monitoring drive operation.
