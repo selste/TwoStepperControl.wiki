@@ -64,6 +64,8 @@ At the time, the following functionality was implemented but not fully tested as
 * Free parametrisation of motor current, gears, worm wheels
 * Inversion of guiding direction for use on the southern hemisphere
  
+![](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/TablePrograms.jpg)
+Table 1: Currently supported planetarium programs. Improvement of ASCOM functionality (currently, the handbox of the Advanced LX200 ASCOM driver is not supported) is under way.
 
 
 ## Future updates
