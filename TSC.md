@@ -58,7 +58,7 @@ At the time, the following functionality was implemented but not fully tested as
 * Full GoTo functionality; 2°/sec is a feasible speed for positioning.
 * Support for basic LX 200 control using the standard RS232 serial protocol as well as the Advanced LX200 ASCOM driver. 
 * Support for a custom Bluetooth handbox for telescope control
-* Support for various cameras using the INDI-environment. Currently, only QHY cameras are supported. In this case, camera gain and exposure time can be 
+* Support for various cameras using the INDI-environment. Currently, only QHY cameras are supported. In this case, camera gain and exposure time can be set via the UI
 * ST 4 based guiding commands for using an external autoguiding program
 * Basic autoguiding without additional external hardware
 * Free parametrisation of motor current, gears, worm wheels
