@@ -1,5 +1,5 @@
 # TSC - an open control system for astronomical telescopes using a Raspberry Pi 3
-Wolfgang Birkfellner, Feb. 2017
+Wolfgang Birkfellner, April 2017
 
 ## Design philosophy
 Two Stepper Control (TSC) is a software project for standalone control of astronomical telescopes. It is open source and I do not intend to make it an enterprise. The sourcecode is hosted under [GitHUB](https://github.com/selste/TwoStepperControl). The basic design philosophy is that everything that is necessary for an amateur astronomers observing session is provided by a single hardware unit without additional cables, adapters, laptops, monitors and so on. These tasks include
@@ -33,7 +33,7 @@ Hardware can be bought from typical vendors like [Conrad](http://www.conrad.at),
 * 16 GB SD Card - the software can be cloned onto this one by copying an image of Raspian running TSC, thus rendering installation of the software and the prerequisites really simple. Cost is ~10€.
 * a 5V fan for cooling the Raspberry Pi 3
 * two Phidget 1067 bipolar stepper controllers. Maximum voltage for the 1067 is 30 V DC, maximum current per coil is 4 A. This provides enough torque to drive even very heavy telescopes at the cost of a rather coarse subdivision of 16 microsteps. Details on the 1067 can be found under [http://www.phidgets.com/docs/1067_User_Guide](http://www.phidgets.com/docs/1067_User_Guide). Available in Germany via [NoDNA](www.nodna.de), cost is about 200 € for both.
-* a sufficient power supply for the steppers (usually in the 12 V range) and a power supply capable of providing stable 5 V and at least 2 A for the Raspberry Pi 3. It makes sense to combine the power supplies, therefore a combination of a 12 V power supply in the range of 120 or more Watts and a powerful step down converter from 12 V to 5 V makes sense. A MeanWell RS-100-12 costs about 30€ on EBAy, and 12V-5V step-down buck converters are available on EBay for a few Euros.
+* a sufficient power supply for the steppers (usually in the 12 V range) and a power supply capable of providing stable 5 V and at least 2 A for the Raspberry Pi 3. It makes sense to combine the power supplies, therefore a combination of a 12 V power supply in the range of 120 or more Watts and a powerful step down converter from 12 V to 5 V makes sense. A MeanWell RS-100-12 costs about 30€ on EBay, and 12V-5V step-down buck converters are available on EBay for a few Euros.
 * Switches, cables, housings. Panel mount USB connectors like this one - [panel-mount USB](http://www.exp-tech.de/panel-mount-usb-cable-a-male-a-female) - are recommended.
 
 With this setup and a WLAN-connection, it is possible to operate TSC via  [VNC](https://en.wikipedia.org/wiki/Virtual_Network_Computing) on a cell phone, tablet or laptop (Figs. 3a and b). It is also possible to set up a Raspberry Pi 3 to create an ad-hoc network, for instance by following the instructions from [Raspberry Connect](http://www.raspberryconnect.com/network/item/315-rpi3-auto-wifi-hotspot-if-no-internet). However, TSC is more powerful than a standard telescope handbox, and in order to utilize these features, we recommend the additional use of 
@@ -79,6 +79,10 @@ Table 1: Currently supported planetarium programs. Improvement of ASCOM function
 * Three star alignment
 * Support for high-precision internal clocks
 * Encoder support for monitoring drive operation.
+
+## Hotspot configuration for VNC operation without a WLAN router
+For operation of TSC via laptop, tablet or cell phone via VNC without access to a WLAN, the Raspian image was configured to instantiate access to an ad-hoc network. Directions were taken from 
+[Raspberrry Connect](http://www.raspberryconnect.com/network/item/315-rpi3-auto-wifi-hotspot-if-no-internet).
 
 ## User interface elements
 ### Main screen
