@@ -17,6 +17,7 @@ Fig. 1: A very early version of TSC driving the authors 12.5" f/4 Houghton teles
 
 While TSC should be capable of driving a telescope by itself using a miniature computer (currently a Raspberry Pi 3 Model B), it also provides interfaces to external hardware. These include
 * a basic LX200 interface to communicate via the serial port with external planetarium programs such as Cartes du Ciel or CAA.
+* a interface to the Advanced LX200 ASCOM driver - [Advanced LX 200 ASCOM driver](https://pixelstelescopes.wordpress.com/advanced-lx200/). At this time, syncing and slewing are supported, other functionality is still to be implemented.
 * a ST4 interface for using an external autoguiding software
 
 ## Required hardware
@@ -35,13 +36,15 @@ Hardware can be bought from typical vendors like [Conrad](http://www.conrad.at),
 * a sufficient power supply for the steppers (usually in the 12 V range) and a power supply capable of providing stable 5 V and at least 2 A for the Raspberry Pi 3. It makes sense to combine the power supplies, therefore a combination of a 12 V power supply in the range of 120 or more Watts and a powerful step down converter from 12 V to 5 V makes sense. A MeanWell RS-100-12 costs about 30€ on EBAy, and 12V-5V step-down buck converters are available on EBay for a few Euros.
 * Switches, cables, housings. Panel mount USB connectors like this one - [panel-mount USB](http://www.exp-tech.de/panel-mount-usb-cable-a-male-a-female) - are recommended.
 
-With this setup and a WLAN-connection, it is possible to operate TSC via  [VNC](https://en.wikipedia.org/wiki/Virtual_Network_Computing) on a cell phone or tablet (Fig. 2). It is also possible to set up a Raspberry Pi 3 to create an ad-hoc network, for instance by following the instructions from [Raspberry Connect](http://www.raspberryconnect.com/network/item/315-rpi3-auto-wifi-hotspot-if-no-internet). However, TSC is more powerful than a standard telescope handbox, and in order to utilize these features, we recommend the additional use of 
+With this setup and a WLAN-connection, it is possible to operate TSC via  [VNC](https://en.wikipedia.org/wiki/Virtual_Network_Computing) on a cell phone, tablet or laptop (Figs. 3a and b). It is also possible to set up a Raspberry Pi 3 to create an ad-hoc network, for instance by following the instructions from [Raspberry Connect](http://www.raspberryconnect.com/network/item/315-rpi3-auto-wifi-hotspot-if-no-internet). However, TSC is more powerful than a standard telescope handbox, and in order to utilize these features, we recommend the additional use of 
 * a 5 - 7" touchscreen display; the minimum screen size is 800x480 pixels - [Adafruit](https://learn.adafruit.com/adafruit-5-800x480-tft-hdmi-monitor-touchscreen-backpack/raspberry-pi-config?view=all) or [Pi Display](https://www.adafruit.com/product/2718). Cost is ~ 80 €. It is not recommended to use displays with smaller resolution.
 * an Arduino Uno compatible microcontroller and a HC-05 compatible bluetooth controller (to be found for instance here - [HC-05 supply](https://www.sgbotic.com/index.php?dispatch=products.view&product_id=1939)) for the handbox, a housing and a 9V battery holder. 
 * a RS 232 interface for the Raspberry and a USB - RS232 converter for LX 200 operation; currently, this device from [Conrad](https://www.conrad.at/de/rs232-erweiterungs-platine-fuer-den-raspberry-pi-1337093.html) is used. It requires a nullmodem cable and a USB/RS232 converter in addition. Alternatively, a direct converter based on a CP2102 can be used - here is an example: [CP2102-Breakout](https://www.amazon.de/USB-TTL-Konverter-Modul-mit-eingebautem-CP2102/dp/B00AFRXKFU)
 
 ![Export of the TSC user interface to a smartphone via VNC.](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/tsc_vnc.jpg)
-Fig. 3: If a WLAN-connection is present, the graphical user interface of TSC can be transferred to a tablet or smartphone. A direct ad-hoc WiFi solution for cases where a WLAN is missing is also possible when following the instructions from [Raspberrry Connect](http://www.raspberryconnect.com/network/item/315-rpi3-auto-wifi-hotspot-if-no-internet). The current SD-card image for TSC is configured that way - but keep in mind that your WLAN-router is found in **/usr/bin/autohotspot**. Just change the line **ssids=('mySSID1' 'mySSID2')** to your SSID. The display in the background is a standard computer monitor connected to the Raspberry Pi via HDMI.
+Fig. 3a: If a WLAN-connection is present, the graphical user interface of TSC can be transferred to a tablet or smartphone. A direct ad-hoc WiFi solution for cases where a WLAN is missing is also possible when following the instructions from [Raspberrry Connect](http://www.raspberryconnect.com/network/item/315-rpi3-auto-wifi-hotspot-if-no-internet). The current SD-card image for TSC is configured that way - but keep in mind that your WLAN-router is found in **/usr/bin/autohotspot**. Just change the line **ssids=('mySSID1' 'mySSID2')** to your SSID. The display in the background is a standard computer monitor connected to the Raspberry Pi via HDMI.
+
+![TSC-GUI export to a laptop via VNC.](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/VNC_login.jpg) Fig3b: The GUI of TSC, exported via a RealVNC Client to a Laptop. The RealVNC client can be found under [RealVNC website](https://www.realvnc.com/).
 
 ## Technical details
 Using the Phidget 1067 boards, TSC can operate two bipolar stepper motors independently with an operating voltage of up to 30 V DC and a maximum coil current of 4 A. Microstepping mode is limited to 1/16 step using this controller. Independent controller boards are necessary as a Raspberry Pi does not feature a real-time operating system, therefore it cannot provide switching pulses to the driver of a stepper. Rather than that, the driver boards are connected via a serial connection (in the case of the Phidget 1067, this is USB 2.0), and basic parameters - the number of steps, the acceleration and the final velocity of the rotation motion - are provided to a separate microcontroller on board of the Phidget 1067.
@@ -58,7 +61,7 @@ At the time, the following functionality was implemented but not fully tested as
 * Full GoTo functionality; 2°/sec is a feasible speed for positioning.
 * Support for basic LX 200 control using the standard RS232 serial protocol as well as the Advanced LX200 ASCOM driver. 
 * Support for a custom Bluetooth handbox for telescope control
-* Support for various cameras using the INDI-environment. Currently, only QHY cameras are supported. In this case, camera gain and exposure time can be set via the UI
+* Support for various cameras using the INDI-environment. Currently, only QHY cameras are supported. In this case, camera gain and exposure time can be set via the UI. Support for the ZW Optical ASI cameras is under construction.
 * ST 4 based guiding commands for using an external autoguiding program
 * Basic autoguiding without additional external hardware
 * Free parametrisation of motor current, gears, worm wheels
@@ -66,7 +69,6 @@ At the time, the following functionality was implemented but not fully tested as
  
 ![](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/TablePrograms.jpg)
 Table 1: Currently supported planetarium programs. Improvement of ASCOM functionality (currently, the handbox of the Advanced LX200 ASCOM driver is not supported) is under way.
-
 
 ## Future updates
 * Full ASCOM or INDI support for LX200 commands deployed form other software systems such as Stellarium.
