@@ -71,8 +71,8 @@ At the time, the following functionality was implemented but not fully tested as
 Table 1: Currently supported planetarium programs. Improvement of ASCOM functionality (currently, the handbox of the Advanced LX200 ASCOM driver is not supported) is under way.
 
 ## Future updates
-* Full ASCOM or INDI support for LX200 commands deployed form other software systems such as Stellarium.
-* Support for more cameras available via INDI. Theoretically, drivers for Apogee, ATIK, FLI, I-Nova, Imaging Source, Meade DSI, Moravian, QHY, QSI, SBIG, Starlight Express, ZW Optics ASI and standard webcams are available but were not tested yet.
+* Full ASCOM or INDI support for LX200 commands deployed from other software systems.
+* Support for more cameras available via INDI. Theoretically, drivers for Apogee, ATIK, FLI, I-Nova, Imaging Source, Meade DSI, Moravian, QSI, SBIG, Starlight Express, ZW Optics ASI and standard webcams are available but were not tested yet.
 * Support for the more cost effective STMicro L6470 dSPIN stepper driver. 
 * Direct support for german equatorial mounts without utilizing ASCOM functionality.
 * Support for handbox operation from ASCOM.
@@ -82,7 +82,7 @@ Table 1: Currently supported planetarium programs. Improvement of ASCOM function
 
 ## Hotspot configuration for VNC operation without a WLAN router
 For operation of TSC via laptop, tablet or cell phone via VNC without access to a WLAN, the Raspian image was configured to instantiate access to an ad-hoc network. Directions were taken from 
-[Raspberrry Connect](http://www.raspberryconnect.com/network/item/315-rpi3-auto-wifi-hotspot-if-no-internet). ;ake sure that your home SSIDs are listed in _/usr/bin/autohotspot_ properly. The name of the hotspot is TSCHotspot, and the password is _1234abcd_ - this is set in _/etc/hostapd/hostapd.conf_.
+[Raspberrry Connect](http://www.raspberryconnect.com/network/item/315-rpi3-auto-wifi-hotspot-if-no-internet). Make sure that your home SSIDs are listed in _/usr/bin/autohotspot_ properly. The name of the hotspot is **TSCHotspot**, and the password is **1234abcd** - this is set in _/etc/hostapd/hostapd.conf_.
 
 ## User interface elements
 ### Main screen
@@ -164,7 +164,7 @@ Write a file rfcomm.conf in /etc/bluetooth; it should read:
 
 11. `}`
 
-Write a file “pincodes” in “/var/lib/bluetooth/xx:xx:xx:xx:xx:xx/” where the PIN code of the HC05 is stored; this is usually 1234, it can be edited in setup, but this is default.
+Write a file “pincodes” in “/var/lib/bluetooth/xx:xx:xx:xx:xx:xx/” where the PIN code of the HC05 is stored; this is usually **1234**, it can be edited in setup, but this is default.
 
 Upload sketch_handbox_TSC.ino to the Arduino and try to pair the HC05 by using the BT-tool of Raspian … it should work now.
 
