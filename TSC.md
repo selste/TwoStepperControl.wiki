@@ -82,35 +82,7 @@ Table 1: Currently supported planetarium programs. Improvement of ASCOM function
 
 ## Hotspot configuration for VNC operation without a WLAN router
 For operation of TSC via laptop, tablet or cell phone via VNC without access to a WLAN, the Raspian image was configured to instantiate access to an ad-hoc network. Directions were taken from 
-[Raspberrry Connect](http://www.raspberryconnect.com/network/item/315-rpi3-auto-wifi-hotspot-if-no-internet). In short, the following steps have to be taken under Raspian Jessie:
-* sudo apt-get update
-* sudo apt-get upgrade
-* sudo apt-get install hostapd
-* sudo apt-get install dnsmasq
-* sudo systemctl disable hostapd
-* sudo systemctl disable dnsmasq
-
-Configuration of hostapd works as following:
-Execute _sudo nano /etc/hostapd/hostapd.conf_
-and paste:
-
-interface=wlan0
-driver=nl80211
-ssid=RPI3hot
-hw_mode=g
-channel=6
-wmm_enabled=0
-macaddr_acl=0
-auth_algs=1
-ignore_broadcast_ssid=0
-wpa=2
-wpa_passphrase=1234abcd
-wpa_key_mgmt=WPA-PSK
-wpa_pairwise=TKIP
-rsn_pairwise=CCMP
-
-
-
+[Raspberrry Connect](http://www.raspberryconnect.com/network/item/315-rpi3-auto-wifi-hotspot-if-no-internet). ;ake sure that your home SSIDs are listed in _/usr/bin/autohotspot_ properly. The name of the hotspot is TSCHotspot, and the password is _1234abcd_ - this is set in _/etc/hostapd/hostapd.conf_.
 
 ## User interface elements
 ### Main screen
