@@ -68,14 +68,12 @@ At the time, the following functionality was implemented but not fully tested as
 * Inversion of guiding direction for use on the southern hemisphere
  
 ![](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/TablePrograms.jpg)
-Table 1: Currently supported planetarium programs. Improvement of ASCOM functionality (currently, the handbox of the Advanced LX200 ASCOM driver is not supported) is under way.
+Table 1: Currently supported planetarium programs. 
 
 ## Future updates
-* Full ASCOM or INDI support for LX200 commands deployed from other software systems.
 * Support for more cameras available via INDI. Theoretically, drivers for Apogee, ATIK, FLI, I-Nova, Imaging Source, Meade DSI, Moravian, QSI, SBIG, Starlight Express, ZW Optics ASI and standard webcams are available but were not tested yet.
 * Support for the more cost effective STMicro L6470 dSPIN stepper driver. 
 * Direct support for german equatorial mounts without utilizing ASCOM functionality.
-* Support for handbox operation from ASCOM.
 * Three star alignment
 * Support for high-precision internal clocks
 * Encoder support for monitoring drive operation.
