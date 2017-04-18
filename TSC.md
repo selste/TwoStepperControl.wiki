@@ -25,7 +25,7 @@ While TSC should be capable of driving a telescope by itself using a miniature c
 Fig. 2: Current hardware for TSC, consisting of a Raspberry Pi 3 Model B, a USB 2.0 hub, two Phidget 1067 stepper controllers, a RS232 breakout board, an Adafruit 5" HDMI touchscreen display and an internal 12V-5V step-down converter for supplying the Raspberry.
 
 Hardware can be bought from typical vendors like [Conrad](http://www.conrad.at), [Semaf](http://electronics.semaf.at), [EXP-Tech](http://www.exp-tech.de), [NoDNA](http://www.nodna.de), [Phidgets.com](http://www.phidgets.com), [Pimoroni](http://shop.pimoroni.com), [SparkFun](http://www.sparkfun.com), [AdaFruit](http://www.adafruit.com) or EBay. For the time being, the basic hardware necessary to assemble a control unit consists of
-* Raspberry Pi 3 Model B with 1 GB RAM (~45 €). With the current image of Raspian, the hostname is **TSC** and the password is **TSCRaspi**.
+* Raspberry Pi 3 Model B with 1 GB RAM (~45 €). With the current image of Raspian, the hostname is **TSC** and the password is **TSCRaspi**. The default user is **pi**.
 * a powered USB 2 hub
 * a small wireless keyboard for basic parameter input. For operation, a keyboard is not necessary.
 * various HDMI and USB connector cables
@@ -42,7 +42,7 @@ With this setup and a WLAN-connection, it is possible to operate TSC via  [VNC](
 * a RS 232 interface for the Raspberry and a USB - RS232 converter for LX 200 operation; initially, this device from [Conrad](https://www.conrad.at/de/rs232-erweiterungs-platine-fuer-den-raspberry-pi-1337093.html) was used. It requires a nullmodem cable and a USB/RS232 converter in addition. Alternatively, a direct converter based on a CP2102 can be used and is installed now - here is an example board: [CP2102-Breakout](https://www.amazon.de/USB-TTL-Konverter-Modul-mit-eingebautem-CP2102/dp/B00AFRXKFU)
 
 ![Export of the TSC user interface to a smartphone via VNC.](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/tsc_vnc.jpg)
-Fig. 3a: If a WLAN-connection is present, the graphical user interface of TSC can be transferred to a tablet or smartphone. A direct ad-hoc WiFi solution for cases where a WLAN is missing is also possible when following the instructions from [Raspberrry Connect](http://www.raspberryconnect.com/network/item/315-rpi3-auto-wifi-hotspot-if-no-internet). The current SD-card image for TSC is configured that way - but keep in mind that your WLAN-router is found in **/usr/bin/autohotspot**. Just change the line **ssids=('mySSID1' 'mySSID2')** to your SSID. The display in the background is a standard computer monitor connected to the Raspberry Pi via HDMI.
+Fig. 3a: If a WLAN-connection is present, the graphical user interface of TSC can be transferred to a tablet or smartphone. A direct ad-hoc WiFi solution for cases where a WLAN is missing is also possible when following the instructions from [Raspberrry Connect](http://www.raspberryconnect.com/network/item/315-rpi3-auto-wifi-hotspot-if-no-internet). The current SD-card image for TSC is configured that way - but keep in mind that your WLAN-router is found in **/usr/bin/autohotspot**. Just change the line **ssids=('mySSID1' 'mySSID2')** to your SSID. The display in the background is a standard computer monitor connected to the Raspberry Pi via HDMI. The hotspot is called **TSCHotspot** and the password is ****TSCRaspi****. 
 
 ![TSC-GUI export to a laptop via VNC.](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/VNC_login.jpg) Fig3b: The GUI of TSC, exported via a RealVNC Client to a Laptop. The RealVNC client can be found under [RealVNC website](https://www.realvnc.com/).
 
@@ -80,7 +80,7 @@ Table 1: Currently supported planetarium programs.
 
 ## Hotspot configuration for VNC operation without a WLAN router
 For operation of TSC via laptop, tablet or cell phone via VNC without access to a WLAN, the Raspian image was configured to instantiate access to an ad-hoc network. Directions were taken from 
-[Raspberrry Connect](http://www.raspberryconnect.com/network/item/315-rpi3-auto-wifi-hotspot-if-no-internet). Make sure that your home SSIDs are listed in _/usr/bin/autohotspot_ properly. The name of the hotspot is **TSCHotspot**, and the password is **1234abcd** - this is set in _/etc/hostapd/hostapd.conf_.
+[Raspberrry Connect](http://www.raspberryconnect.com/network/item/315-rpi3-auto-wifi-hotspot-if-no-internet). Make sure that your home SSIDs are listed in _/usr/bin/autohotspot_ properly. The name of the hotspot is **TSCHotspot**, and the password is **TSCRaspi** - this is set in _/etc/hostapd/hostapd.conf_.
 
 ## User interface elements
 ### Main screen
