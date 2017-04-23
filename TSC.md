@@ -119,6 +119,24 @@ Fig. 12: The dialogue for setting parameters. Above all, the number of worm teet
 ![](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/localSettings.jpg)
 Fig. 13: Some parameters can be set here. It is strongly recommended to install a buffered hardware clock module such as the Adafruit DS3231 as the Raspberry does not have such a device, and therefore tends to provide wrong time readings in absence of an internet connection.
 
+## Appendix - Connecting various Planetarium Programs
+
+### W-LAN setup using TSCs own access point "TSCHotspot"
+In absence of WLAN, the Raspberry Pi instantiates it's own hotspot called **TSCHotspot**; the default password is **TSCRaspi**. For communication via VNC or planetarium programs, one has to chose this connection on the client side, that is the tablet, smart phone or computer running VNC or the planetarium program:
+
+Fig. 14a:
+
+### Sky Chart - Cartes du Ciel
+![Choosing a connection in Skychart/Cartes du Ciel](CdC_Setup.jpg)
+Fig. 15a: Connection in CdC is feasible via LX200 directly in Linux and Windows, or via the Advanced LX200 ASCOM driver in Windows. Denote that the coordinate accuracy has to be set to "High"
+
+![Connections in CdC under LX200](CdC_PortSettings.jpg)
+Fig. 15b: With direct LX200, one can connect either via the serial port or TCP/IP; a WLAN or Ethernet connection has to be established to the Raspberry Pi, for instance via the "TSCHotspot".
+
+![View in CdC after connection](CdC_View.jpg)
+Fig. 15c: After connection, the topical position of the scope is displayed in CdC. Moves instantiated via the GUI of TSC are also displayed in the window.
+
+
 ## Appendix - The Bluetooth-Handbox
 
 ![](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/handbox.jpg)
