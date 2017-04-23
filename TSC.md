@@ -69,7 +69,7 @@ At the time, the following functionality was implemented but not fully tested as
 * Inversion of guiding direction for use on the southern hemisphere
  
 ![](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/TablePrograms.jpg)
-Table 1: Currently supported planetarium programs. 
+Table 1: Currently supported planetarium programs. A detailed description of connection parameters and screenshots can be found in the Appendix.
 
 ## Future updates
 * Support for the more cost effective driver boards like the STMicro L6470 dSPIN stepper driver. 
@@ -90,7 +90,7 @@ Fig. 4: Main screen of TSC. Motion in four directions is carried out by pressing
 Fig. 5: Screen showing internal catalogues of TSC. The files can be assembled by a spreadsheet program and are saved as .csv files. If they are renamed with a .tsc ending and put in a dedicated "Catalogs" folder in the working directory, they are read into the program. The position can be updated to the current year. "Sync mount" synchronizes the position of the mount pointing to a known object with the internal clock of TSC. After syncing, the telescope can be pointed at an objet's cordinates by issuing the "GoTo" command.
 
 ![](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/interfaces1a.jpg)
-Fig. 6a: Dialogue for various interfaces; the serial interface for basic LX200 communication can be opened here. It allow for controlling TSC over a RS 232 connection via an external planetarium program like Cartes du Ciel. It is possible to report the position of the telescope to the planetarium program in two formats; LX200 knows either a precise format ("HH:MM.T"  - the simple format - or "HH:MM:TT", the exact format). The data sent to and from the planetarium program can be logged, and the received coordinates - right ascension and declination - are also displayed. The custom handbox (see also Fig. 14 and the appendix for a more precise description) connects itself via Bluetooth. The MAC address of the Bluetooth adapter can be stored, and the port for Bluetooth-communication can be restarted if a connection cannot be established. And finally, an external autoguiding program connected to the GPIO-ports of the raspberry can be used for guiding astronomical images.
+Fig. 6a: Dialogue for various interfaces; the serial interface for basic LX200 communication can be opened here. It allow for controlling TSC over a RS 232 connection via an external planetarium program like Cartes du Ciel. It is possible to report the position of the telescope to the planetarium program in two formats; LX200 knows either a precise format ("HH:MM.T"  - the simple format - or "HH:MM:TT", the exact format). The data sent to and from the planetarium program can be logged, and the received coordinates - right ascension and declination - are also displayed. The custom handbox (see also Fig. 20 and the appendix for a more precise description) connects itself via Bluetooth. The MAC address of the Bluetooth adapter can be stored, and the port for Bluetooth-communication can be restarted if a connection cannot be established. And finally, an external autoguiding program connected to the GPIO-ports of the raspberry can be used for guiding astronomical images.
 
 ![](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/interfaces1b.jpg)
 Fig. 6b: Alternative view of the "LX200, BT and ST4" dialogue; some programs like Sky Safari Plus and Cartes du Ciel can also connect via TCP/IP and deploy LX 200 commands. As TSC establishes a hotspot when a W-LAN is absent, one can also probe the available IP-addresses and start a server that awaits incoming connections from these programs.
@@ -144,23 +144,32 @@ Fig. 15c: After connection, the topical position of the scope is displayed in Cd
 ![Sky Safari View](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/SkySafariView.jpg)
 Fig. 16: Connection and view in Sky Safari 5 Plus on an Android cell phone.
 
-### ASCOM 6.3, Advanced LX200 Driver, under Windows 7 Professional
+### ASCOM 6.3, Advanced LX200 Driver, under Windows 7 Professional, in SkyTechX
 ![ASCOM setup in SkyTechX](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/SkyTechX_ASCOM.jpg)
-Fig. 17a: Running the Advanced LX200 driver under ASCOM 6.3 and SkyTechX is shown here. Mainly, the right COM port has to be chosen.
+Fig. 17a: Running the Advanced LX200 driver under ASCOM 6.3 and SkyTechX is shown here. Mainly, the right COM port has to be chosen. The dialogue is the same for CdC and C2A.
 
 ![SkyTechX-View](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/sktechx_View.jpg)
 Fig. 17b: Upon connection, SkyTechX presents itself like this when TSC is connected.
+
+### Computer Aided Astronomy
+![C2A](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/c2a_serial.jpg)
+Fig. 18: Aside from ASCOM, Computer Aided Astronomy (C2A) also allows to connect directly via the serial port. The appropriate settings are shown here.
+
+### Stellarium
+As said before, Stellarium cannot Sync - this has to be done in TSC, but it can slew and display the position of the telescope.
+![Stellarium](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/StellariumView.jpg)
+Fig. 19: When setting up the connection parameters as shown on the left hand side, Stellarium presents itself like this on both Windows and Linux.
 
 ## Appendix - The Bluetooth-Handbox
 
 ![](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/handbox.jpg)
 
-Fig. 14: The handbox for TSC. It features a simple board with four switches and one speed selection knob. The switch states are read by an Arduino which conveys the actural command via Bluetooth to TSC. The hand box is driven by a 9V battery. A detailed description of the board schematic and the Arduino sketch can be found in the appendix.
+Fig. 20: The handbox for TSC. It features a simple board with four switches and one speed selection knob. The switch states are read by an Arduino which conveys the actural command via Bluetooth to TSC. The hand box is driven by a 9V battery. A detailed description of the board schematic and the Arduino sketch can be found in the appendix.
 
 In darkness, touchscreens are cumbersome. A handbox with physical switches is in my opinion preferrable. Using an Arduino and a HC-05 Bluetooth module, the following circuit can easily be realized:
 
 ![](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/hbox-schematic.jpg)
-Fig. 15: Schematic for the Bluetooth - handbox shown in Fig. 14. Four directions can be selected, and it is possible to choose between tracking (=sidereal) and faster motion speeds.
+Fig. 21: Schematic for the Bluetooth - handbox shown in Fig. 14. Four directions can be selected, and it is possible to choose between tracking (=sidereal) and faster motion speeds.
 
 A sketch for the Arduino named "sketch_handbox_TSC.ino" can be found in the repository. However, it is also necessary to setup the HC-05 and the Raspberry Pi; for this purpose, a second sketch "sketch_HC05_setup.ino" needs to be uploaded. I follow the instructions from [HC 05 setup](https://myraspberryandme.wordpress.com/2013/11/20/bluetooth-serial-communication-with-hc-05/).
 
@@ -232,4 +241,4 @@ and so on...
 ## Appendix - Wiring the components
 ![](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/CompWiring.jpg)
 
-Fig. 16: A gross wiring diagram of the single components of TSC. Basically, 12 V are supplied to the stepper boards, and the remainder is on 5V. Take care that all supply lines are connected in parallel. Serial port connectiuons and ST4 poert connections are not shown here.
+Fig. 22: A gross wiring diagram of the single components of TSC. Basically, 12 V are supplied to the stepper boards, and the remainder is on 5V. Take care that all supply lines are connected in parallel. Serial port connectiuons and ST4 poert connections are not shown here.
