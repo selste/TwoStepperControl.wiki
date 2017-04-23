@@ -72,7 +72,7 @@ At the time, the following functionality was implemented but not fully tested as
 Table 1: Currently supported planetarium programs. 
 
 ## Future updates
-* Support for the more cost effective STMicro L6470 dSPIN stepper driver. 
+* Support for the more cost effective driver boards like the STMicro L6470 dSPIN stepper driver. 
 * Direct support for german equatorial mounts without utilizing ASCOM functionality.
 * Three star alignment
 * Encoder support for monitoring drive operation.
@@ -90,7 +90,13 @@ Fig. 4: Main screen of TSC. Motion in four directions is carried out by pressing
 Fig. 5: Screen showing internal catalogues of TSC. The files can be assembled by a spreadsheet program and are saved as .csv files. If they are renamed with a .tsc ending and put in a dedicated "Catalogs" folder in the working directory, they are read into the program. The position can be updated to the current year. "Sync mount" synchronizes the position of the mount pointing to a known object with the internal clock of TSC. After syncing, the telescope can be pointed at an objet's cordinates by issuing the "GoTo" command.
 
 ![](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/interfaces1a.jpg)
-Fig. 6a: Dialogue for various interfaces; the serial interface for basic LX200 communication can be opened here. It allow for controlling TSC over a RS 232 connection via an external planetarium program like Cartes du Ciel. It is possible to report the position of the telescope to the planetarium program in two formats; LX200 knows either a precise format ("HH:MM.T"  - the simple format - or "HH:MM:TT", the exact format). The data sent to and from the planetarium program can be logged, and the received coordinates - right ascension and declination - are also displayed. The custom handbox (see also Fig. 13 and the appendix for a more precise description) connects itself via Bluetooth. The MAC address of the Bluetooth adapter can be stored, and the port for Bluetooth-communication can be restarted if a connection cannot be established. And finally, an external autoguiding program connected to the GPIO-ports of the raspberry can be used for guiding astronomical images.
+Fig. 6a: Dialogue for various interfaces; the serial interface for basic LX200 communication can be opened here. It allow for controlling TSC over a RS 232 connection via an external planetarium program like Cartes du Ciel. It is possible to report the position of the telescope to the planetarium program in two formats; LX200 knows either a precise format ("HH:MM.T"  - the simple format - or "HH:MM:TT", the exact format). The data sent to and from the planetarium program can be logged, and the received coordinates - right ascension and declination - are also displayed. The custom handbox (see also Fig. 14 and the appendix for a more precise description) connects itself via Bluetooth. The MAC address of the Bluetooth adapter can be stored, and the port for Bluetooth-communication can be restarted if a connection cannot be established. And finally, an external autoguiding program connected to the GPIO-ports of the raspberry can be used for guiding astronomical images.
+
+![](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/interfaces1b.jpg)
+Fig. 6b: Alternative view of the "LX200, BT and ST4" dialogue; some programs like Sky Safari Plus and Cartes du Ciel can also connect via TCP/IP and deploy LX 200 commands. As TSC establishes a hotspot when a W-LAN is absent, one can also probe the available IP-addresses and start a server that awaits incoming connections from these programs.
+
+![](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/interfaces1c.jpg)
+Fig. 6c: Not yet fully tested, but in theory TSC supports a plethora of CCD-cameras for guiding using the INDI - server functionality. The verified vendors including the generic Video4Linux interface are enabled, and an INDI server can be started for this particular camera. Upon connection, data are received and displayed in the dialogue shown in Fig. 7.
 
 ![](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/guide1.jpg)
 Fig. 7: The first dialog for guiding. Continuous acquisition of images from the autoguiding camera can be started here. If supported, gain and exposure time are also set and the focal length of the guidescope is also stored here. The images can be saved as JPG data if the checkbox in the lower part of the dialog is activated.
@@ -108,18 +114,21 @@ Fig. 10: In order to determine the relative orientation of the camera relative t
 Fig. 11: In guiding mode, deviations from the initial position of the guidestar are compensated for photographic exposure. It has to be stated that this feature is not fully tested yet. 
 
 ![](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/param.jpg)
-Fig. 12: The dialogue for setting parameters. Above all, the number of worm teeth, the ratio of a planetary gear and an additional gear (such as a pulley) can be stored here. The sidereal speed for each drive is computed accordingly, and it is possible to set the acceleration and maximum coil current for the drives. These settings are also stored in a readable preference file called "TSC_Preferences.tsp". The CCD-camera parameters are also retrieved here from the INDI server. A checkbox allows for switching the direction of the RA-drive if one is located on the southern hemisphere.
+Fig. 12: The dialogue for setting parameters. Above all, the number of worm teeth, the ratio of a planetary gear and an additional gear (such as a pulley) can be stored here. The sidereal speed for each drive is computed accordingly, and it is possible to set the acceleration and maximum coil current for the drives. These settings are also stored in a readable preference file called "TSC_Preferences.tsp". 
+
+![](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/localSettings.jpg)
+Fig. 13: Some parameters can be set here. It is strongly recommended to install a buffered hardware clock module such as the Adafruit DS3231 as the Raspberry does not have such a device, and therefore tends to provide wrong time readings in absence of an internet connection.
 
 ## Appendix - The Bluetooth-Handbox
 
 ![](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/handbox.jpg)
 
-Fig. 13: The handbox for TSC. It features a simple board with four switches and one speed selection knob. The switch states are read by an Arduino which conveys the actural command via Bluetooth to TSC. The hand box is driven by a 9V battery. A detailed description of the board schematic and the Arduino sketch can be found in the appendix.
+Fig. 14: The handbox for TSC. It features a simple board with four switches and one speed selection knob. The switch states are read by an Arduino which conveys the actural command via Bluetooth to TSC. The hand box is driven by a 9V battery. A detailed description of the board schematic and the Arduino sketch can be found in the appendix.
 
 In darkness, touchscreens are cumbersome. A handbox with physical switches is in my opinion preferrable. Using an Arduino and a HC-05 Bluetooth module, the following circuit can easily be realized:
 
 ![](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/hbox-schematic.jpg)
-Fig. 14: Schematic for the Bluetooth - handbox shown in Fig. 13. Four directions can be selected, and it is possible to choose between tracking (=sidereal) and faster motion speeds.
+Fig. 15: Schematic for the Bluetooth - handbox shown in Fig. 14. Four directions can be selected, and it is possible to choose between tracking (=sidereal) and faster motion speeds.
 
 A sketch for the Arduino named "sketch_handbox_TSC.ino" can be found in the repository. However, it is also necessary to setup the HC-05 and the Raspberry Pi; for this purpose, a second sketch "sketch_HC05_setup.ino" needs to be uploaded. I follow the instructions from [HC 05 setup](https://myraspberryandme.wordpress.com/2013/11/20/bluetooth-serial-communication-with-hc-05/).
 
@@ -191,4 +200,4 @@ and so on...
 ## Appendix - Wiring the components
 ![](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/CompWiring.jpg)
 
-Fig. 15: A gross wiring diagram of the single components of TSC. Basically, 12 V are supplied to the stepper boards, and the remainder is on 5V. Take care that all supply lines are connected in parallel.
+Fig. 16: A gross wiring diagram of the single components of TSC. Basically, 12 V are supplied to the stepper boards, and the remainder is on 5V. Take care that all supply lines are connected in parallel. Serial port connectiuons and ST4 poert connections are not shown here.
