@@ -16,7 +16,7 @@ Two Stepper Control (TSC) is a software project for standalone control of astron
 Fig. 1: A very early version of TSC driving the authors 12.5" f/4 Houghton telescope. The optical tube assembly weights approximately 80 kg, and all mobile parts of the mount have a total weight of more than 350 kg. A video showing TSC moving this telescope can be found under [https://www.youtube.com/watch?v=UP_1_4hufko](https://www.youtube.com/watch?v=UP_1_4hufko).
 
 While TSC should be capable of driving a telescope by itself using a miniature computer (currently a Raspberry Pi 3 Model B), it also provides interfaces to external hardware. These include
-* a basic LX200 interface to communicate via the serial port with external planetarium programs such as Cartes du Ciel or CAA.
+* a basic LX200 interface to communicate via the serial port or W-LAN with external planetarium programs such as Cartes du Ciel, CAA, SkyTechX or SkySafari Plus and KStars.
 * a interface to the Advanced LX200 ASCOM driver - [Advanced LX 200 ASCOM driver](https://pixelstelescopes.wordpress.com/advanced-lx200/). 
 * a ST4 interface for using an external autoguiding software
 
@@ -27,17 +27,18 @@ Fig. 2: Current hardware for TSC, consisting of a Raspberry Pi 3 Model B, a USB 
 Hardware can be bought from typical vendors like [Conrad](http://www.conrad.at), [Semaf](http://electronics.semaf.at), [EXP-Tech](http://www.exp-tech.de), [NoDNA](http://www.nodna.de), [Phidgets.com](http://www.phidgets.com), [Pimoroni](http://shop.pimoroni.com), [SparkFun](http://www.sparkfun.com), [AdaFruit](http://www.adafruit.com) or EBay. For the time being, the basic hardware necessary to assemble a control unit consists of
 * Raspberry Pi 3 Model B with 1 GB RAM (~45 €). With the current image of Raspian, the hostname is **TSC** and the password is **TSCRaspi**. The default user is **pi**.
 * a powered USB 2 hub
-* a small wireless keyboard for basic parameter input. For operation, a keyboard is not necessary.
 * various HDMI and USB connector cables
 * a set of heatsinks for the Raspberry Pi (e.g. from [Pimoroni](https://shop.pimoroni.com/products/heatsink) or [Conrad](https://www.conrad.at/de/kuehlungs-kit-raspberry-pi-a-b-b-cubieboard-banana-pi-1267831.html)).
 * 16 GB SD Card - the software can be cloned onto this one by copying an image of Raspian running TSC, thus rendering installation of the software and the prerequisites really simple. Cost is ~10€.
 * a 5V fan for cooling the Raspberry Pi 3
-* two Phidget 1067 bipolar stepper controllers. Maximum voltage for the 1067 is 30 V DC, maximum current per coil is 4 A. This provides enough torque to drive even very heavy telescopes at the cost of a rather coarse subdivision of 16 microsteps. Details on the 1067 can be found under [http://www.phidgets.com/docs/1067_User_Guide](http://www.phidgets.com/docs/1067_User_Guide). Available in Germany via [NoDNA](www.nodna.de), cost is about 200 € for both.
+* two Phidget 1067 bipolar stepper controllers. Maximum voltage for the 1067 is 30 V DC, maximum current per coil is 4 A. This provides enough torque to drive even very heavy telescopes at the cost of a rather coarse subdivision of 16 microsteps. Details on the 1067 can be found under [http://www.phidgets.com/docs/1067_User_Guide](http://www.phidgets.com/docs/1067_User_Guide). Available in Germany via [NoDNA](www.nodna.de), cost is about 200 € for both. Alternative driver boards are under investigation.
+* A buffered hardware clock; ciurrently, the Adafruit DS3231 buffered, temperature compensated clock is used: [Setup of DS3231](https://learn.adafruit.com/adding-a-real-time-clock-to-raspberry-pi/set-rtc-time?view=all). It is possible to operate TSC without this gadget, but a telescope controller should know the accurate time! Cost is ~ 15 €.
 * a sufficient power supply for the steppers (usually in the 12 V range) and a power supply capable of providing stable 5 V and at least 2 A for the Raspberry Pi 3. It makes sense to combine the power supplies, therefore a combination of a 12 V power supply in the range of 120 or more Watts and a powerful step down converter from 12 V to 5 V makes sense. A MeanWell RS-100-12 costs about 30€ on EBay, and 12V-5V step-down buck converters are available on EBay for a few Euros.
 * Switches, cables, housings. Panel mount USB connectors like this one - [panel-mount USB](http://www.exp-tech.de/panel-mount-usb-cable-a-male-a-female) - are recommended.
 
 With this setup and a WLAN-connection, it is possible to operate TSC via  [VNC](https://en.wikipedia.org/wiki/Virtual_Network_Computing) on a cell phone, tablet or laptop (Figs. 3a and b). It is also possible to set up a Raspberry Pi 3 to create an ad-hoc network, for instance by following the instructions from [Raspberry Connect](http://www.raspberryconnect.com/network/item/315-rpi3-auto-wifi-hotspot-if-no-internet). However, TSC is more powerful than a standard telescope handbox, and in order to utilize these features, we recommend the additional use of 
 * a 5 - 7" touchscreen display; the minimum screen size is 800x480 pixels - [Adafruit](https://learn.adafruit.com/adafruit-5-800x480-tft-hdmi-monitor-touchscreen-backpack/raspberry-pi-config?view=all) or [Pi Display](https://www.adafruit.com/product/2718). Cost is ~ 80 €. It is not recommended to use displays with smaller resolution.
+* A small wireless keyboard for basic parameter input is handy although not necessary. For operation, a keyboard is not necessary. 
 * an Arduino Uno compatible microcontroller and a HC-05 compatible bluetooth controller (to be found for instance here - [HC-05 supply](https://www.sgbotic.com/index.php?dispatch=products.view&product_id=1939)) for the handbox, a housing and a 9V battery holder. 
 * a RS 232 interface for the Raspberry and a USB - RS232 converter for LX 200 operation; initially, this device from [Conrad](https://www.conrad.at/de/rs232-erweiterungs-platine-fuer-den-raspberry-pi-1337093.html) was used. It requires a nullmodem cable and a USB/RS232 converter in addition. Alternatively, a direct converter based on a CP2102 can be used and is installed now - here is an example board: [CP2102-Breakout](https://www.amazon.de/USB-TTL-Konverter-Modul-mit-eingebautem-CP2102/dp/B00AFRXKFU)
 
@@ -59,9 +60,9 @@ At the time, the following functionality was implemented but not fully tested as
 * Control of two bipolar stepper motors.
 * Internal catalogs or user-edited observation lists; conversion to the current epoch is supported.
 * Full GoTo functionality; 2°/sec is a feasible speed for positioning.
-* Support for basic LX 200 control using the standard RS232 serial protocol as well as the Advanced LX200 ASCOM driver. 
+* Support for basic LX 200 control using the standard RS232 serial protocol as well as TCP/IP as well as the Advanced LX200 ASCOM driver. 
 * Support for a custom Bluetooth handbox for telescope control
-* Support for various cameras using the INDI-environment. Currently, only QHY cameras are supported. In this case, camera gain and exposure time can be set via the UI. Support for the ZW Optical ASI cameras is under construction.
+* Support for various cameras using the INDI-environment. 
 * ST 4 based guiding commands for using an external autoguiding program
 * Basic autoguiding without additional external hardware
 * Free parametrisation of motor current, gears, worm wheels
@@ -71,11 +72,9 @@ At the time, the following functionality was implemented but not fully tested as
 Table 1: Currently supported planetarium programs. 
 
 ## Future updates
-* Support for more cameras available via INDI. Theoretically, drivers for Apogee, ATIK, FLI, I-Nova, Imaging Source, Meade DSI, Moravian, QSI, SBIG, Starlight Express, ZW Optics ASI and standard webcams are available but were not tested yet.
 * Support for the more cost effective STMicro L6470 dSPIN stepper driver. 
 * Direct support for german equatorial mounts without utilizing ASCOM functionality.
 * Three star alignment
-* Support for high-precision internal clocks
 * Encoder support for monitoring drive operation.
 
 ## Hotspot configuration for VNC operation without a WLAN router
