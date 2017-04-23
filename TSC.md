@@ -146,6 +146,10 @@ Fig. 16: Connection and view in Sky Safari 5 Plus on an Android cell phone.
 
 ### ASCOM 6.3, Advanced LX200 Driver, under Windows 7 Professional
 ![ASCOM setup in SkyTechX](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/SkyTechX_ASCOM.jpg)
+Fig. 17a: Running the Advanced LX200 driver under ASCOM 6.3 and SkyTechX is shown here. Mainly, the right COM port has to be chosen.
+
+![SkyTechX-View](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/sktechx_View.jpg)
+Fig. 17b: Upon connection, SkyTechX presents itself like this when TSC is connected.
 
 ## Appendix - The Bluetooth-Handbox
 
