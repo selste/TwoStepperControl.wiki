@@ -113,7 +113,7 @@ Fig. 10: In order to determine the relative orientation of the camera relative t
 ![](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/guide5.jpg)
 Fig. 11: In guiding mode, deviations from the initial position of the guidestar are compensated for photographic exposure. It has to be stated that this feature is not fully tested yet. 
 
-![](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/param.jpg)
+![](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/params.jpg)
 Fig. 12: The dialogue for setting parameters. Above all, the number of worm teeth, the ratio of a planetary gear and an additional gear (such as a pulley) can be stored here. The sidereal speed for each drive is computed accordingly, and it is possible to set the acceleration and maximum coil current for the drives. These settings are also stored in a readable preference file called "TSC_Preferences.tsp". 
 
 ![](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/localSettings.jpg)
@@ -241,4 +241,4 @@ and so on...
 ## Appendix - Wiring the components
 ![](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/CompWiring.jpg)
 
-Fig. 22: A gross wiring diagram of the single components of TSC. Basically, 12 V are supplied to the stepper boards, and the remainder is on 5V. Take care that all supply lines are connected in parallel. Serial port connectiuons and ST4 poert connections are not shown here.
+Fig. 22: A gross wiring diagram of the single components of TSC. Basically, 12 V are supplied to the stepper boards, and the remainder is on 5V. Take care that all supply lines are connected in parallel. Serial port connections and ST4 port connections are not shown here.
