@@ -134,6 +134,8 @@ Fig. 14c: Inside the resulting folder, locate the file **TwoStepperControl.pro**
 ![QtCreator](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/qqtcreator.jpg)
 Fig. 14d: After this, QtCreator opens up - just press the **Run** button; be aware that a first build might take a few minutes. Do not edit anything unless you know what you are doing.
 
+After the first build, the program is found in **build-TwoStepperControl-TSC-Release** and can of course be run without the development environment.
+
 ## Appendix - Connecting various Planetarium Programs
 
 ### W-LAN setup using TSCs own access point "TSCHotspot"
