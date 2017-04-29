@@ -12,3 +12,12 @@
   * [Connecting Planetarium Programs](Appendix#connecting-various-planetarium-programs)
 
     [WLAN Setup](Appendix#wlan-setup-using-tscs-own-access-point-"tschotspot")
+
+    * [Sky Chart - Cartes du Ciel](Appendix#sky-chart)
+    * [Sky Safari 5 Plus (for Android)](Appendix#sky-safari-5-plus)
+    * [SkyTechX](Appendix#skytechx-using-advanced-lx200-driver-with-ascom-6.3)
+    * [Computer Aided Astronomy](Appendix#computer-aided-astronomy)
+    * [Stellarium](Appendix#stellarium)
+
+  * [The Bluetooth-Handbox](Appendix#the-bluetooth-handbox)
+
