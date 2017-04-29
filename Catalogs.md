@@ -2,24 +2,24 @@
 
 TwoStepperControl provides an number of catalogs, these are located in the directory [Catalogs](https://github.com/selste/TwoStepperControl/tree/master/Catalogs):
 
-| File     | Link | Summary |
-| -------- | ---- | ------- |
-| Abell.tsc | | |
-| Arp.tsc | | |
-| Barnard.tsc | | |
-| BrightStars.tsc | | |
-| Caldwell.tsc | | |
-| Herschel2500.tsc | | |
-| Herschel400.tsc | | |
-| Hickson.tsc | | |
-| IC.tsc | | |
-| LyndsBrightNebulae.tsc | | |
-| LyndsDarkNebulae.tsc | | |
-| Messier.tsc | | |
-| NGC.tsc | | |
-| Shakbazian.tsc | | |
-| Sharpless.tsc | | |
-| YaleBrightStarsSAO.tsc | | |
+| File     | Summary |
+| -------- | ------- |
+| Abell.tsc | |
+| Arp.tsc | |
+| Barnard.tsc | |
+| BrightStars.tsc | |
+| Caldwell.tsc | |
+| Herschel2500.tsc | |
+| Herschel400.tsc | |
+| Hickson.tsc | |
+| IC.tsc | |
+| LyndsBrightNebulae.tsc | |
+| LyndsDarkNebulae.tsc | |
+| Messier.tsc | |
+| NGC.tsc | |
+| Shakbazian.tsc | |
+| Sharpless.tsc | |
+| YaleBrightStarsSAO.tsc | |
 
 ## Custom catalog files
 
