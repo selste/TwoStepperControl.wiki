@@ -15,9 +15,7 @@ Fig. 14d: After this, QtCreator opens up - just press the **Run** button; be awa
 
 After the first build, the program is found in **build-TwoStepperControl-TSC-Release** and can of course be run without the development environment.
 
-## Connecting various Planetarium Programs
-
-### WLAN setup using TSCs own access point "TSCHotspot"
+## WLAN setup using TSCs own access point "TSCHotspot"
 In absence of WLAN, the Raspberry Pi instantiates it's own hotspot called **TSCHotspot**; the default password is **TSCRaspi**. For communication via VNC or planetarium programs, one has to chose this connection on the client side, that is the tablet, smart phone or computer running VNC or the planetarium program:
 
 ![WLAN - Client View](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/WLAN_ClientsView.jpg)
@@ -25,6 +23,8 @@ Fig. 15a: Connection to the hotspot of TSC in various operating systems.
 
 ![Server View](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/WLAN_ServerView.jpg)
 Fig. 15b: Once an available IP address is chosen on the Pi, TSC starts a server that waits for incoming connections from clients.
+
+## Connecting various Planetarium Programs
 
 ### Sky Chart
 ![Choosing a connection in Skychart/Cartes du Ciel](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/CdC_Setup.jpg)
