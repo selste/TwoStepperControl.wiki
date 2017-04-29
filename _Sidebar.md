@@ -9,10 +9,8 @@
   * [Main Screen](User-Interface#main-screen)
 * [Appendix](Appendix)
   * [Building TSC](Appendix#getting-and-building-new-versions-of-tsc)
+  * [WLAN Setup](Appendix#wlan-setup-using-tscs-own-access-point-"tschotspot")
   * [Connecting Planetarium Programs](Appendix#connecting-various-planetarium-programs)
-
-    [WLAN Setup](Appendix#wlan-setup-using-tscs-own-access-point-"tschotspot")
-
     * [Sky Chart - Cartes du Ciel](Appendix#sky-chart)
     * [Sky Safari 5 Plus (for Android)](Appendix#sky-safari-5-plus)
     * [SkyTechX](Appendix#skytechx-using-advanced-lx200-driver-with-ascom-6.3)
