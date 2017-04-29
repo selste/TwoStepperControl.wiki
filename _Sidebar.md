@@ -25,3 +25,5 @@
     * [Provided Catalogs](Catalogs#provided-catalogs)
     * [Custom Catalog Files](Catalogs#custom-catalog-files)
 
+  * [Wiring](Hardware#wiring-the-components)
+
