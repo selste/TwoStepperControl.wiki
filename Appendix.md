@@ -1,4 +1,4 @@
-## Appendix - Getting and building new versions of TSC
+## Getting and building new versions of TSC
 The Raspian image for TSC comes with the development environment used to program TSC; updating new (or experimental) versions is therefore quite easy.
 
 ![Git](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/git.jpg)
@@ -14,3 +14,105 @@ Fig. 14c: Inside the resulting folder, locate the file **TwoStepperControl.pro**
 Fig. 14d: After this, QtCreator opens up - just press the **Run** button; be aware that a first build might take a few minutes. Do not edit anything unless you know what you are doing.
 
 After the first build, the program is found in **build-TwoStepperControl-TSC-Release** and can of course be run without the development environment.
+
+## Connecting various Planetarium Programs
+
+### WLAN setup using TSCs own access point "TSCHotspot"
+In absence of WLAN, the Raspberry Pi instantiates it's own hotspot called **TSCHotspot**; the default password is **TSCRaspi**. For communication via VNC or planetarium programs, one has to chose this connection on the client side, that is the tablet, smart phone or computer running VNC or the planetarium program:
+
+![WLAN - Client View](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/WLAN_ClientsView.jpg)
+Fig. 15a: Connection to the hotspot of TSC in various operating systems.
+
+![Server View](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/WLAN_ServerView.jpg)
+Fig. 15b: Once an available IP address is chosen on the Pi, TSC starts a server that waits for incoming connections from clients.
+
+### Sky Chart
+![Choosing a connection in Skychart/Cartes du Ciel](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/CdC_Setup.jpg)
+Fig. 16a: Connection in CdC is feasible via LX200 directly in Linux and Windows, or via the Advanced LX200 ASCOM driver in Windows. Denote that the coordinate accuracy has to be set to "High"
+
+![Connections in CdC under LX200](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/CdC_PortSettings.jpg)
+Fig. 16b: With direct LX200, one can connect either via the serial port or TCP/IP; a WLAN or Ethernet connection has to be established to the Raspberry Pi, for instance via the "TSCHotspot".
+
+![View in CdC after connection](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/CdC_View.jpg)
+Fig. 16c: After connection, the topical position of the scope is displayed in CdC. Moves instantiated via the GUI of TSC are also displayed in the window.
+
+### Sky Safari 5 Plus
+![Sky Safari View](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/SkySafariView.jpg)
+Fig. 17: Connection and view in Sky Safari 5 Plus on an Android cell phone.
+
+### SkyTechX using Advanced LX200 Driver with ASCOM 6.3
+![ASCOM setup in SkyTechX](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/SkyTechX_ASCOM.jpg)
+Fig. 18a: Running the Advanced LX200 driver under ASCOM 6.3 and SkyTechX is shown here. Mainly, the right COM port has to be chosen. The dialogue is the same for CdC and C2A.
+
+![SkyTechX-View](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/sktechx_View.jpg)
+Fig. 18b: Upon connection, SkyTechX presents itself like this when TSC is connected.
+
+### Computer Aided Astronomy
+![C2A](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/c2a_serial.jpg)
+Fig. 19: Aside from ASCOM, Computer Aided Astronomy (C2A) also allows to connect directly via the serial port. The appropriate settings are shown here.
+
+### Stellarium
+As said before, Stellarium cannot Sync - this has to be done in TSC, but it can slew and display the position of the telescope.
+![Stellarium](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/StellariumView.jpg)
+Fig. 20: When setting up the connection parameters as shown on the left hand side, Stellarium presents itself like this on both Windows and Linux.
+
+## The Bluetooth-Handbox
+
+![](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/handbox.jpg)
+
+Fig. 21: The handbox for TSC. It features a simple board with four switches and one speed selection knob. The switch states are read by an Arduino which conveys the actural command via Bluetooth to TSC. The hand box is driven by a 9V battery. A detailed description of the board schematic and the Arduino sketch can be found in the appendix.
+
+In darkness, touchscreens are cumbersome. A handbox with physical switches is in my opinion preferrable. Using an Arduino and a HC-05 Bluetooth module, the following circuit can easily be realized:
+
+![](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/hbox-schematic.jpg)
+Fig. 22: Schematic for the Bluetooth - handbox shown in Fig. 14. Four directions can be selected, and it is possible to choose between tracking (=sidereal) and faster motion speeds.
+
+A sketch for the Arduino named "sketch_handbox_TSC.ino" can be found in the repository. However, it is also necessary to setup the HC-05 and the Raspberry Pi; for this purpose, a second sketch "sketch_HC05_setup.ino" needs to be uploaded. I follow the instructions from [HC 05 setup](https://myraspberryandme.wordpress.com/2013/11/20/bluetooth-serial-communication-with-hc-05/).
+
+For setup, the HC-05 “STATE” has to be connected to 5V. The sketch “sketch_HC05_setup.ino” is used to configure the HC-05. CR/LF have to be enabled for communicating via the serial interface.
+Send the following commands:
+
+1. AT+NAME:TSC
+
+2. AT+ADDR? gives the MAC address of the device – write it down!
+
+3. AT+UART:9600,1,0 sets the communication parameters
+
+4. AT+ROLE: 0 makes the device a slave
+
+Disconnect the wire from 5V to the STATE pin.
+
+Make sure that Bluez is downloaded - https://learn.adafruit.com/install-bluez-on-the-raspberry-pi/installation 
+Write a file rfcomm.conf in /etc/bluetooth; it should read:
+
+1. `rfcomm0 {`
+
+2. `# Automatically bind the device at startup`
+
+3. `bind yes;`
+
+4. `# Bluetooth address of the device`
+
+5. `device 98:D3:31:FB:2A:8C`
+
+6. `#  your MAC address for the HC05 should go here!`
+
+7. `# RFCOMM channel for the connection`
+
+8. `channel 1;`
+
+9. `# Description of the connection`
+
+10. `comment "TSC";`
+
+11. `}`
+
+Write a file “pincodes” in “/var/lib/bluetooth/xx:xx:xx:xx:xx:xx/” where the PIN code of the HC05 is stored; this is usually **1234**, it can be edited in setup, but this is default.
+
+Upload sketch_handbox_TSC.ino to the Arduino and try to pair the HC05 by using the BT-tool of Raspian … it should work now.
+
+## ST 4
+ST 4 command can be read via the GPIO-pins of the Raspberry Pi. The following table gives the pinout necessary:
+![](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/st4.jpg)
+
+![](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/st4_pinout.jpg)
