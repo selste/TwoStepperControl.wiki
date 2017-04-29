@@ -4,7 +4,7 @@ TwoStepperControl provides an number of catalogs, these are located in the direc
 
 | File     | Summary |
 | -------- | ------- |
-| Abell.tsc |[Abell catalogue (Wikipedia entry)](https://en.wikipedia.org/wiki/Abell_catalogue) |
+| Abell.tsc |[Abell catalogue](https://en.wikipedia.org/wiki/Abell_catalogue) (Wikipedia entry)|
 | Arp.tsc | |
 | Barnard.tsc | |
 | BrightStars.tsc | |
