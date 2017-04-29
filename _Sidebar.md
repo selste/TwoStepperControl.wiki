@@ -6,7 +6,6 @@
 * [Future Updates](Functionality#future-updates)
 * [Hotspot Configuration](Functionality#hotspot-configuration-for-vnc-operation-without-a-wlan-router)
 * [User Interface](User-Interface)
-  * [Main Screen](User-Interface#main-screen)
 * [Appendix](Appendix)
   * [Building TSC](Appendix#getting-and-building-new-versions-of-tsc)
   * [WLAN Setup](Appendix#wlan-setup-using-tscs-own-access-point-"tschotspot")
