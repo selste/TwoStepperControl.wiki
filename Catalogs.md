@@ -2,8 +2,8 @@
 
 TwoStepperControl provides an number of catalogs, these are located in the directory [Catalogs](https://github.com/selste/TwoStepperControl/tree/master/Catalogs):
 
-| File     | Summary |
-| -------- | ------- |
+| File     | Information |
+| -------- | ----------- |
 | Abell.tsc | [Abell catalogue](https://en.wikipedia.org/wiki/Abell_catalogue) (Wikipedia entry) |
 | Arp.tsc | [Atlas of Peculiar Galaxies](https://en.wikipedia.org/wiki/Atlas_of_Peculiar_Galaxies) (Wikipedia entry) |
 | Barnard.tsc | [Barnard Catalogue](https://en.wikipedia.org/wiki/Barnard_Catalogue) (Wikipedia entry) |
