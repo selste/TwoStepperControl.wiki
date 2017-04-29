@@ -5,3 +5,6 @@
 * [Current Functionality](Functionality)
 * [Future Updates](Functionality#future-updates)
 * [Hotspot Configuration](Functionality#hotspot-configuration-for-vnc-operation-without-a-wlan-router)
+* [User Interface](User-Interface)
+  * [Main Screen]((User-Interface#main-screen)
+* [Appendix](Appendix)
