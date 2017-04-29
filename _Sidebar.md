@@ -8,3 +8,6 @@
 * [User Interface](User-Interface)
   * [Main Screen](User-Interface#main-screen)
 * [Appendix](Appendix)
+  * [Building TSC](Appendix#getting-and-building-new-versions-of-tsc)
+  * [Connecting Planetarium Programs](Appendix#connecting-various-planetarium-programs)
+    * [WLAN Setup](Appendix#wlan-setup-using-tscs-own-access-point-"tschotspot")
