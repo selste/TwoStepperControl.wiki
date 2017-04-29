@@ -18,9 +18,7 @@
 
   * [The Bluetooth-Handbox](Appendix#the-bluetooth-handbox)
   * [ST 4](Appendix#st-4)
-  * [Catalogs](Catalogs)
+  * [Wiring](Hardware#wiring-the-components)
+* [Catalogs](Catalogs)
     * [Provided Catalogs](Catalogs#provided-catalogs)
     * [Custom Catalog Files](Catalogs#custom-catalog-files)
-
-  * [Wiring](Hardware#wiring-the-components)
-
