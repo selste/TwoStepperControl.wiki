@@ -2,4 +2,4 @@
 
 * [Required Hardware](Hardware#required-hardware)
 * [Technical Details](Hardware#technical-details)
-* [Current Functionality](Hardware#current-fuctionality)
+* [Current Functionality](Functionality)
