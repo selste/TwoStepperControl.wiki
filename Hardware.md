@@ -30,4 +30,10 @@ Using the Phidget 1067 boards, TSC can operate two bipolar stepper motors indepe
 
 However, the usage of other stepper controller boards is feasible; a particularly interesting system is based on the STMicro L6470 dSPIN controller, for instance available from [SparkFun](https://www.sparkfun.com/products/13752) - it provides only 3A current but can provide microstepping down to 1/128 step, and it communicates via SPI, a serial protocol also available on the Raspberry Pi.
 
-The development environment used is Qt 5.3.2 using C++ and the Qt-Creator IDE. Further functionality is provided by the libphidget 2.1.8 for controlling the Phidget 1067 boards, [INDI 1.2.0](http://indilib.org/about.html) for interfacing to a guide camera and OpenCV 2 for basic image processing in autoguiding. 
+The development environment used is Qt 5.3.2 using C++ and the Qt-Creator IDE. Further functionality is provided by the libphidget 2.1.8 for controlling the Phidget 1067 boards, [INDI 1.2.0](http://indilib.org/about.html) for interfacing to a guide camera and OpenCV 2 for basic image processing in autoguiding.
+
+## Wiring the components
+![](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/CompWiring.jpg)
+
+Fig. 23: A gross wiring diagram of the single components of TSC. Basically, 12 V are supplied to the stepper boards, and the remainder is on 5V. Take care that all supply lines are connected in parallel. Serial port connections and ST4 port connections are not shown here.
+
