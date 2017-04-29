@@ -4,8 +4,8 @@ TwoStepperControl provides an number of catalogs, these are located in the direc
 
 | File     | Summary |
 | -------- | ------- |
-| Abell.tsc |[Abell catalogue](https://en.wikipedia.org/wiki/Abell_catalogue) (Wikipedia entry)|
-| Arp.tsc | |
+| Abell.tsc | [Abell catalogue](https://en.wikipedia.org/wiki/Abell_catalogue) (Wikipedia entry) |
+| Arp.tsc | [Atlas of Peculiar Galaxies](https://en.wikipedia.org/wiki/Atlas_of_Peculiar_Galaxies) (Wikipedia entry) |
 | Barnard.tsc | |
 | BrightStars.tsc | |
 | Caldwell.tsc | |
