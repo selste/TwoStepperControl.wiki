@@ -6,7 +6,7 @@ TwoStepperControl provides an number of catalogs, these are located in the direc
 | -------- | ------- |
 | Abell.tsc | [Abell catalogue](https://en.wikipedia.org/wiki/Abell_catalogue) (Wikipedia entry) |
 | Arp.tsc | [Atlas of Peculiar Galaxies](https://en.wikipedia.org/wiki/Atlas_of_Peculiar_Galaxies) (Wikipedia entry) |
-| Barnard.tsc | |
+| Barnard.tsc | [Barnard Catalogue](https://en.wikipedia.org/wiki/Barnard_Catalogue) (Wikipedia entry) |
 | BrightStars.tsc | |
 | Caldwell.tsc | |
 | Herschel2500.tsc | |
