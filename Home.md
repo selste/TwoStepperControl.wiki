@@ -2,10 +2,10 @@
 Wolfgang Birkfellner, April 2017
 
 ## Design philosophy
-Two Stepper Control (TSC) is a software project for standalone control of astronomical telescopes. It is open source and I do not intend to make it an enterprise. The sourcecode is hosted under [GitHUB](https://github.com/selste/TwoStepperControl). The basic design philosophy is that everything that is necessary for an amateur astronomers observing session is provided by a single hardware unit without additional cables, adapters, laptops, monitors and so on. These tasks include
+Two Stepper Control (TSC) is a software project for standalone control of astronomical telescopes. It is open source and I do not intend to make it an enterprise. The sourcecode is hosted under [GitHub](https://github.com/selste/TwoStepperControl). The basic design philosophy is that everything that is necessary for an amateur astronomers observing session is provided by a single hardware unit without additional cables, adapters, laptops, monitors and so on. These tasks include
 * compensation of the Earth's motion
 * positioning in accordance to a given set of celestial coordinates based on internal catalogues or observation lists
-* parametrization of different mounts for different gears, worms and currents
+* parameterization of different mounts for different gears, worms and currents
 * interfacing to a CCD-camera for autoguiding for guide star selection and focusing
 * autoguiding using the aforementioned CCD camera
 * support for a wireless handbox
