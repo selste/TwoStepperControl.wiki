@@ -1,12 +1,17 @@
 [TwoStepperControl](https://github.com/selste/TwoStepperControl/wiki)
 
+[1. Hardware](Hardware)
 * [Required Hardware](Hardware#required-hardware)
 * [Technical Details](Hardware#technical-details)
+
+[2. Functionality](Functionality)
 * [Current Functionality](Functionality)
 * [Future Updates](Functionality#future-updates)
 * [Hotspot Configuration](Functionality#hotspot-configuration-for-vnc-operation-without-a-wlan-router)
-* [User Interface](User-Interface)
-* [Appendix](Appendix)
+
+[3. User Interface](User-Interface)
+
+[4. Appendix](Appendix)
   * [Building TSC](Appendix#getting-and-building-new-versions-of-tsc)
   * [WLAN Setup](Appendix#wlan-setup-using-tscs-own-access-point-"tschotspot")
   * [Connecting Planetarium Programs](Appendix#connecting-various-planetarium-programs)
@@ -19,6 +24,7 @@
   * [The Bluetooth-Handbox](Appendix#the-bluetooth-handbox)
   * [ST 4](Appendix#st-4)
   * [Wiring](Hardware#wiring-the-components)
-* [Catalogs](Catalogs)
-    * [Provided Catalogs](Catalogs#provided-catalogs)
-    * [Custom Catalog Files](Catalogs#custom-catalog-files)
+
+[5. Catalogs](Catalogs)
+  * [Provided Catalogs](Catalogs#provided-catalogs)
+  * [Custom Catalog Files](Catalogs#custom-catalog-files)
