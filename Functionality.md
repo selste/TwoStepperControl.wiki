@@ -11,13 +11,14 @@ At the time, the following functionality was implemented but not fully tested as
 * Basic autoguiding without additional external hardware
 * Free parametrisation of motor current, gears, worm wheels
 * Inversion of guiding direction for use on the southern hemisphere
+* Sidereal, lunar and solar tracking rates
+* Meridian flip for german equatorial mounts can be triggered by user
  
 ![](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/TablePrograms.jpg)
 Table 1: Currently supported planetarium programs. A detailed description of connection parameters and screenshots can be found in the Appendix.
 
 ## Future updates
 * Support for the more cost effective driver boards like the STMicro L6470 dSPIN stepper driver. 
-* Direct support for german equatorial mounts without utilizing ASCOM functionality.
 * Three star alignment
 * Encoder support for monitoring drive operation.
 
