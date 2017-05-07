@@ -24,6 +24,7 @@ Table 1: Currently supported planetarium programs. A detailed description of con
 ## Future updates
 * Support for the more cost effective driver boards like the STMicro L6470 dSPIN stepper driver. 
 * Three star alignment
+* Support for focuser drives.
 
 ## Hotspot configuration for VNC operation without a WLAN router
 For operation of TSC via laptop, tablet or cell phone via VNC without access to a WLAN, the Raspian image was configured to instantiate access to an ad-hoc network. Directions were taken from 
