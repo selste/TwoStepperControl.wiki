@@ -35,5 +35,5 @@ The development environment used is Qt 5.3.2 using C++ and the Qt-Creator IDE. F
 ## Wiring the components
 ![](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/CompWiring.jpg)
 
-Fig. 23: A gross wiring diagram of the single components of TSC. Basically, 12 V are supplied to the stepper boards, and the remainder is on 5V. Take care that all supply lines are connected in parallel. Serial port connections and ST4 port connections are not shown here.
+A gross wiring diagram of the single components of TSC. Basically, 12 V are supplied to the stepper boards, and the remainder is on 5V. Take care that all supply lines are connected in parallel. Serial port connections and ST4 port connections are not shown here.
 
