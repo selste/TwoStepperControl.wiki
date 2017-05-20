@@ -20,4 +20,4 @@ While TSC should be capable of driving a telescope by itself using a miniature c
 
 ![](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/development_stage.jpg)
 
-Fig. 1: A very early version of TSC driving the authors 12.5" f/4 Houghton telescope. The optical tube assembly weights approximately 80 kg, and all mobile parts of the mount have a total weight of more than 350 kg. A video showing TSC moving this telescope can be found under [https://www.youtube.com/watch?v=UP_1_4hufko](https://www.youtube.com/watch?v=UP_1_4hufko).
+Fig. 1: A very early version of TSC driving the authors 12.5" f/4 Houghton telescope. The optical tube assembly weights approximately 80 kg, and all mobile parts of the mount have a total weight of more than 350 kg. A video showing TSC moving this telescope can be found under [on YouTube](https://youtu.be/effn5Dxg43g).
