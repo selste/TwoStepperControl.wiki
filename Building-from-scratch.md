@@ -1,0 +1,49 @@
+## Prerequisites
+The development of TSC is done on [Raspbian](https://www.raspberrypi.org/downloads/raspbian) exclusively - it might work on other distros as well, but it's by no means guaranteed!
+
+Most of the libraries used are available as DEB packages, in addtion You'll have to manually install [Wiring Pi](http://wiringpi.com/) - for easy access of the GPIO pins - and [INDI](http://www.indilib.org/).
+
+### Wiring Pi
+The code contains a handy shell script that takes care of building and installing the library. There's also the option of building DEB packages, but that just adds an additional step - building the package(s) and installing afterwards.
+The script by default uses the 'canonical' path '/usr/local'.
+
+### INDI
+INDI needs a whole bunch of libraries to compile and uses [CMAKE](https://cmake.org/). The list of dependencies to install provided on the Homepage are not correct for Raspbian, use
+```
+sudo apt-get install libnova-dev libcfitsio-dev libusb-1.0-0-dev zlib1g-dev libgsl0-dev build-essential cmake git libjpeg-dev libcurl4-gnutls-dev qtbase5-dev
+```
+instead (Raspbian provides _libgsl0_, not _libgsl_).
+To build INDI - and install it under '/usr/local' like Wiring Pi - this command has to be used
+```
+mkdir -p build/libindi
+cd build/libindi
+cmake -DCMAKE_INSTALL_PREFIX=/usr/local -DCMAKE_BUILD_TYPE=Debug ../../libindi
+make
+sudo make install
+```
+which simply sets a different install prefix for CMake.
+
+### Qt and Qt Creator
+Raspbian ships with quite old versions of [Qt Creator](https://www.qt.io/ide/) and [Qt](https://www.qt.io/qt-for-application-development/).
+There are tutorials available to set up more recent versions on Raspbian, but for these building instructions we're sticking with the packages provided by Raspbian.
+Execute
+```
+sudo apt-get install qtcreator libqt5serialport5-dev
+```
+to install Qt Creator 3.2.1 and Qt 5.3.2 and a whole bunch of dependencies.
+
+## TSC
+Once all the preliminaries are done with it is finally time to compile TSC itself.
+Clone the repository, then start Qt Creator, locate and open the 'TwoStepperControl.pro' file to load the project.
+Qt Creator will likely complain about an incomplete setup - there's no 'Kit' configured yet.
+
+### Qt Creator Kit
+Open Tools -> Options, then select the 'Build & Run' tab on the left.
+On the 'Compilers' page add a new - manual - entry by clicking the 'Add' Button and selecting 'GCC':
+[]
+Switch to the 'CMake' page, click the 'Browse' button, navigate to and select the cmake binary:
+[]
+If You have [Ninja](https://ninja-build.org/) installed - it is available as a DEB package in Raspbian - click the checkbox as well, in some cases that speeds up build times significantly.
+
+Finally on the 'Kits' page maker sure all the relevant entries are present:
+[]
