@@ -40,10 +40,10 @@ Qt Creator will likely complain about an incomplete setup - there's no 'Kit' con
 ### Qt Creator Kit
 Open Tools -> Options, then select the 'Build & Run' tab on the left.
 On the 'Compilers' page add a new - manual - entry by clicking the 'Add' Button and selecting 'GCC':
-[]
+![Qt Creator Compiler](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/creator-compiler.png)
 Switch to the 'CMake' page, click the 'Browse' button, navigate to and select the cmake binary:
-[]
+![Qt Creator CMake](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/creator-cmake.png)
 If You have [Ninja](https://ninja-build.org/) installed - it is available as a DEB package in Raspbian - click the checkbox as well, in some cases that speeds up build times significantly.
 
 Finally on the 'Kits' page maker sure all the relevant entries are present:
-[]
+![Qt Creator Kit](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/creator-kit.png)
