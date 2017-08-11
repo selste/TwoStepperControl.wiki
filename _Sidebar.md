@@ -30,3 +30,5 @@
   * [Custom Catalog Files](Catalogs#custom-catalog-files)
 
 [6. Building](Building-from-scratch)
+  * [Prerequisites](Building-from-scratch#prerequisites)
+  * [TSC](Building-from-scratch#tsc)
