@@ -54,3 +54,25 @@ If You have [Ninja](https://ninja-build.org/) installed - it is available as a D
 
 Finally on the 'Kits' page maker sure all the relevant entries are present:
 ![Qt Creator Kit](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/creator-kit.png)
+
+### Header and Source Mods
+It is necessary to modify a couple of header and source files to successfully compile TSC, because for ... REASONS development mostly takes place with all the libraries installed in the 'pi' homedirectory.
+
+Open the 'ccd_client.h' file first, and change the INDI includes:
+```
+#include <libindi/indidevapi.h>
+#include <libindi/indicom.h>
+#include <libindi/baseclient.h>
+```
+Next open 'ocv_guiding.h' and change the OpenCV includes:
+```
+#include <opencv2/core/core.hpp>
+#include <opencv2/opencv.hpp>
+#include <opencv2/imgproc/imgproc.hpp>
+```
+The same changes have to be applied to 'mainwindow.cpp', starting in line 14:
+```
+#include <opencv2/core/core.hpp>
+#include <opencv2/opencv.hpp>
+#include <opencv2/imgproc/imgproc.hpp>
+```
