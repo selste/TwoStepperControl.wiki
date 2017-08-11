@@ -28,3 +28,4 @@
 [5. Catalogs](Catalogs)
   * [Provided Catalogs](Catalogs#provided-catalogs)
   * [Custom Catalog Files](Catalogs#custom-catalog-files)
+[6. Building](Building-from-scratch)
