@@ -81,3 +81,9 @@ The same changes have to be applied to 'mainwindow.cpp', starting in line 14:
 #include <opencv2/opencv.hpp>
 #include <opencv2/imgproc/imgproc.hpp>
 ```
+Finally the configuration file for the Qt Creator project - 'TwoStepperControl.pro' has to be edited:
+* comment out or delete the INCLUDEPATH statements for the 'pi' user (lines 43 to 46)
+* comment out or delete the Linker statements for libindi (lines 64 to 66)
+* comment out or delete the INCLUDEPATH and DEPENDPATH statements for libindi (lines 68 and 69)
+
+That's about it ... clicking the green 'Run' arrow button on the left should now result in a successful build of the application!
