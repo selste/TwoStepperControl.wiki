@@ -8,7 +8,7 @@ The code contains a handy shell script that takes care of building and installin
 The script by default uses the 'canonical' path '/usr/local'.
 
 ### INDI
-INDI needs a whole bunch of libraries to compile and uses [CMAKE](https://cmake.org/). The list of dependencies to install provided on the Homepage are not correct for Raspbian, use
+INDI needs a whole bunch of libraries to compile and uses [CMake](https://cmake.org/). The list of dependencies to install provided on the Homepage are not correct for Raspbian, use
 ```
 sudo apt-get install libnova-dev libcfitsio-dev libusb-1.0-0-dev zlib1g-dev libgsl0-dev build-essential cmake git libjpeg-dev libcurl4-gnutls-dev qtbase5-dev
 ```
