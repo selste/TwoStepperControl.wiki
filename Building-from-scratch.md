@@ -1,7 +1,7 @@
 ## Prerequisites
 The development of TSC is done on [Raspbian](https://www.raspberrypi.org/downloads/raspbian) exclusively - it might work on other distros as well, but it's by no means guaranteed!
 
-Most of the libraries used are available as DEB packages, in addtion You'll have to manually install [Wiring Pi](http://wiringpi.com/) - for easy access of the GPIO pins - and [INDI](http://www.indilib.org/).
+Most of the libraries used are available as DEB packages, in addition You'll have to manually install [Wiring Pi](http://wiringpi.com/) - for easy access of the GPIO pins - and [INDI](http://www.indilib.org/).
 
 ### Wiring Pi
 The code contains a handy shell script that takes care of building and installing the library. There's also the option of building DEB packages, but that just adds an additional step - building the package(s) and installing afterwards.
