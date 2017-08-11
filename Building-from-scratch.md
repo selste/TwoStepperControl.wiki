@@ -64,6 +64,11 @@ Open the 'ccd_client.h' file first, and change the INDI includes:
 #include <libindi/indicom.h>
 #include <libindi/baseclient.h>
 ```
+Modify the 'ccd_client.cpp' file as well:
+```
+#include <libindi/basedevice.h>
+#include <libindi/indiproperty.h>
+```
 Next open 'ocv_guiding.h' and change the OpenCV includes:
 ```
 #include <opencv2/core/core.hpp>
@@ -76,3 +81,4 @@ The same changes have to be applied to 'mainwindow.cpp', starting in line 14:
 #include <opencv2/opencv.hpp>
 #include <opencv2/imgproc/imgproc.hpp>
 ```
+
