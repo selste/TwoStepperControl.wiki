@@ -32,6 +32,13 @@ sudo apt-get install qtcreator libqt5serialport5-dev
 ```
 to install Qt Creator 3.2.1 and Qt 5.3.2 and a whole bunch of dependencies.
 
+### OpenCV
+Run
+```
+sudo apt-get install libopencv-dev
+```
+to install the [OpenCV](http://opencv.org/) library including header files and dependencies.
+
 ## TSC
 Once all the preliminaries are done with it is finally time to compile TSC itself.
 Clone the repository, then start Qt Creator, locate and open the 'TwoStepperControl.pro' file to load the project.
