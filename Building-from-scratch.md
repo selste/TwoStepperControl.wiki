@@ -9,7 +9,7 @@ INDI needs a whole bunch of libraries to compile and uses [CMake](https://cmake.
 sudo apt-get install libnova-dev libcfitsio-dev libusb-1.0-0-dev zlib1g-dev libgsl0-dev build-essential cmake git libjpeg-dev libcurl4-gnutls-dev qtbase5-dev
 ```
 instead (Raspbian provides _libgsl0_, not _libgsl_).
-To build INDI - and install it under '/usr/local' like Wiring Pi - this command has to be used
+To build INDI - and install it in _/usr/local_ like Wiring Pi - this command has to be used
 ```
 mkdir -p build/libindi
 cd build/libindi
@@ -22,7 +22,7 @@ If You build and install INDI first all the necessary dependencies to build Wiri
 
 ### Wiring Pi
 The code contains a handy shell script that takes care of building and installing the library. There's also the option of building DEB packages, but that just adds an additional step - building the package(s) and installing afterwards.
-The script by default uses the 'canonical' path '/usr/local'.
+The script by default uses the 'canonical' path _/usr/local_.
 
 ### Phidget21 Libraries
 Simply follow the installation instructions provided.
