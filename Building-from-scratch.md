@@ -18,6 +18,7 @@ make
 sudo make install
 ```
 which simply sets a different install prefix for CMake.
+If You build and install INDI first all the necessary dependencies to build WiringPi and the Phidget Libraries are already available.
 
 ### Wiring Pi
 The code contains a handy shell script that takes care of building and installing the library. There's also the option of building DEB packages, but that just adds an additional step - building the package(s) and installing afterwards.
