@@ -39,13 +39,13 @@ sudo make install
 to build the library and install it in _/usr/local_ - again You can instruct make the use more than one thread by appending the '-j' switch.
 
 ### Qt and Qt Creator
-Raspbian ships with quite old versions of [Qt Creator](https://www.qt.io/ide/) and [Qt](https://www.qt.io/qt-for-application-development/).
+Raspbian ships with older versions of [Qt Creator](https://www.qt.io/ide/) and [Qt](https://www.qt.io/qt-for-application-development/).
 There are tutorials available to set up more recent versions on Raspbian, but for these building instructions we're sticking with the packages provided by Raspbian.
 Execute
 ```
 sudo apt-get install qtcreator libqt5serialport5-dev
 ```
-to install Qt Creator 3.2.1 and Qt 5.3.2 and a whole bunch of dependencies.
+to install Qt Creator 4.2.0 and Qt 5.7.1 and a whole bunch of dependencies.
 
 ### OpenCV
 Run
