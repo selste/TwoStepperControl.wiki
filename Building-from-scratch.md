@@ -28,7 +28,14 @@ The code contains a handy shell script that takes care of building and installin
 The script by default uses the 'canonical' path _/usr/local_.
 
 ### Phidget21 Libraries
-Simply follow the installation instructions provided.
+Make sure to download the latest of the 2.1 series provided - they start with _libphidget_ and at the time of this writing the version was 2.1.8
+Run
+```
+./configure --disable-jni --prefix=/usr/local
+make
+sudo make install
+```
+to build the library and install it in _/usr/local_ - again You can instruct make the use more than one thread by appending the '-j' switch.
 
 ### Qt and Qt Creator
 Raspbian ships with quite old versions of [Qt Creator](https://www.qt.io/ide/) and [Qt](https://www.qt.io/qt-for-application-development/).
