@@ -18,6 +18,7 @@ make
 sudo make install
 ```
 which simply sets a different install prefix for CMake.
+To speed things up You can advise _make_ to use more than one thread - please be aware that the processor gets hot really quick without any sort of heat dissipation and will throttle down ... generally though running _make -j 3_ should work just fine.
 If You build and install INDI first all the necessary dependencies to build WiringPi and the Phidget Libraries are already available.
 
 ### Wiring Pi
