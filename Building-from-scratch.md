@@ -29,6 +29,7 @@ The script by default uses the 'canonical' path _/usr/local_.
 
 ### Phidget21 Libraries
 Make sure to download the latest of the 2.1 series provided - they start with _libphidget_ and at the time of this writing the version was 2.1.8
+
 Run
 ```
 ./configure --disable-jni --prefix=/usr/local
