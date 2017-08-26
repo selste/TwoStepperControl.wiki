@@ -64,6 +64,7 @@ Qt Creator will likely complain about an incomplete setup - there's no 'Kit' con
 Open Tools -> Options, then select the 'Build & Run' tab on the left.
 On the 'Compilers' page add a manual entry for _C_ and _C++_ by clicking the 'Add' Button and selecting 'GCC' each time:
 ![Qt Creator Compiler](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/creator-compilers.png)
+Make sure to select _/usr/bin/gcc_ as the _C_ compiler and _/usr/bin/g++_ as the _C++_ compiler, otherwise You might get a complaint later on!
 
 Then on the 'Kits' page select the entries for the 'Compiler' from the drop-down-listboxes:
 ![Qt Creator Kit](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/creator-kits.png)
