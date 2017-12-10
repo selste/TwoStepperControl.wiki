@@ -40,43 +40,43 @@ Fig. 16c: After connection, the topical position of the scope is displayed in Cd
 ![Sky Safari View](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/SkySafariView.jpg)
 Fig. 17: Connection and view in Sky Safari 5 Plus on an Android cell phone.
 
-### SkyTechX using Advanced LX200 Driver with ASCOM 6.3
-![ASCOM setup in SkyTechX](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/SkyTechX_ASCOM.jpg)
-Fig. 18a: Running the Advanced LX200 driver under ASCOM 6.3 and SkyTechX is shown here. Mainly, the right COM port has to be chosen. The dialogue is the same for CdC and C2A.
-
-![SkyTechX-View](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/sktechx_View.jpg)
-Fig. 18b: Upon connection, SkyTechX presents itself like this when TSC is connected.
-
 ### Computer Aided Astronomy
 ![C2A](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/c2a_serial.jpg)
-Fig. 19: Aside from ASCOM, Computer Aided Astronomy (C2A) also allows to connect directly via the serial port. The appropriate settings are shown here.
+Fig. 18: Aside from ASCOM, Computer Aided Astronomy (C2A) also allows to connect directly via the serial port. The appropriate settings are shown here.
 
 ### Stellarium
 As said before, Stellarium cannot Sync - this has to be done in TSC, but it can slew and display the position of the telescope.
 ![Stellarium](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/StellariumView.jpg)
-Fig. 20: When setting up the connection parameters as shown on the left hand side, Stellarium presents itself like this on both Windows and Linux.
+Fig. 19: When setting up the connection parameters as shown on the left hand side, Stellarium presents itself like this on both Windows and Linux.
+
+### SkyTechX using Advanced LX200 Driver with ASCOM 6.3
+![ASCOM setup in SkyTechX](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/SkyTechX_ASCOM.jpg)
+Fig. 21a: Running the Advanced LX200 driver under ASCOM 6.3 and SkyTechX is shown here. Mainly, the right COM port has to be chosen. The dialogue is the same for CdC and C2A.
+
+![SkyTechX-View](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/sktechx_View.jpg)
+Fig. 21a: Upon connection, SkyTechX presents itself like this when TSC is connected.
 
 ## The Bluetooth-Handbox
 
 ![](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/handbox.jpg)
 
-Fig. 21: The handbox for TSC. It features a simple board with four switches and one speed selection knob. The switch states are read by an Arduino which conveys the actural command via Bluetooth to TSC. The hand box is driven by a 9V battery. A detailed description of the board schematic and the Arduino sketch can be found in the appendix.
+Fig. 22: The handbox for TSC. It features a simple board with four switches and one speed selection knob. The switch states are read by an Arduino which conveys the actural command via Bluetooth to TSC. The hand box is driven by four 1.5 AA batteries. A fritzing of the board including a PCB design, the Arduino sketch and the parts list can be found in the "Hardware" folder of this repository.
 
 In darkness, touchscreens are cumbersome. A handbox with physical switches is in my opinion preferrable. Using an Arduino and a HC-05 Bluetooth module, the following circuit can easily be realized:
 
 ![](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/hbox-schematic.jpg)
-Fig. 22: Schematic for the Bluetooth - handbox shown in Fig. 14. Four directions can be selected, and it is possible to choose between tracking (=sidereal) and faster motion speeds.
+Fig. 23: Schematic for the Bluetooth - handbox shown in Fig. 14. Four directions can be selected, and it is possible to choose between tracking (=sidereal) and faster motion speeds.
 
-It is also necessary to setup the HC-05 and the Raspberry Pi; numerous instructions for setting up a HC-05 using the Arduino itself exist - I follow the instructions from [HC 05 setup](https://myraspberryandme.wordpress.com/2013/11/20/bluetooth-serial-communication-with-hc-05/) here, but I found the setup using the arduino itself cumbersome and instable. Rather than that, I recommend that the HC-05 is directly wired to a USB/RS232 connector on a breadboard using the setup given in Fig 22a.
+It is also necessary to setup the HC-05 and the Raspberry Pi; numerous instructions for setting up a HC-05 using the Arduino itself exist - I follow the instructions from [HC 05 setup](https://myraspberryandme.wordpress.com/2013/11/20/bluetooth-serial-communication-with-hc-05/) here, but I found the setup using the arduino itself cumbersome and instable. Rather than that, I recommend that the HC-05 is directly wired to a USB/RS232 connector on a breadboard using the setup given in Fig 23a.
 
 ![](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/HC05SetupBreadboard.jpg)
 
-Fig. 22a: Setup for programming the HC-05 via a terminal program such as CuteCom on a breadboard. The STATE pin of the HC-05 has to be set to HIGH, this is achieved here via a bridge to VCC.
+Fig. 23a: Setup for programming the HC-05 via a terminal program such as CuteCom on a breadboard. The STATE pin of the HC-05 has to be set to HIGH, this is achieved here via a bridge to VCC.
 
 Once the breadboard is set up, you can connect to the HC-05 and set it up. Prior to firing up the terminal program on your computer, the RESET button has to be pressed on the HC-05. Connection parameters are 9600 baud, 8 data bits, 1 stop, no parity, no handshake. Fig. 22b shows the single steps:
 
 ![](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/TerminalSetup.jpg)
-Fig. 22b: Programming the HC-05 via a terminal program: The name, the baud rate and the role (SLAVE in this case) have to be set using Hayes AT-commands. 
+Fig. 23b: Programming the HC-05 via a terminal program: The name, the baud rate and the role (SLAVE in this case) have to be set using Hayes AT-commands. 
 
 * Connect to the HC-05 after pressing the HC-05 RESET button
 * Type `AT+NAME:TSC` ... this is the name of your BT-device
