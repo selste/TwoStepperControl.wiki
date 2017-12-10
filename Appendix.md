@@ -69,7 +69,13 @@ Fig. 22: Schematic for the Bluetooth - handbox shown in Fig. 14. Four directions
 
 It is also necessary to setup the HC-05 and the Raspberry Pi; numerous instructions for setting up a HC-05 using the Arduino itself exist - I follow the instructions from [HC 05 setup](https://myraspberryandme.wordpress.com/2013/11/20/bluetooth-serial-communication-with-hc-05/) here, but I found the setup using the arduino itself cumbersome and instable. Rather than that, I recommend that the HC-05 is directly wired to a USB/RS232 connector on a breadboard using the setup given in Fig 22a.
 
+![](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/HC05SetupBreadboard.jpg)
+Fig. 22a: Setup for programming the HC-05 via a terminal program such as CuteCom on a breadboard. The STATE pin of the HC-05 has to be set to HIGH, this is achieved here via a bridge to VCC.
 
+once
+
+![](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/TerminalSetup.jpg)
+Fig. 22b: Programming the HC-05 via a terminal program: The name, the baud rate and the role (SLAVE in this case) have to be set using Hayes AT-commands. 
 
 
 Make sure that Bluez is downloaded - https://learn.adafruit.com/install-bluez-on-the-raspberry-pi/installation 
