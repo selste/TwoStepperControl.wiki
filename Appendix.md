@@ -70,6 +70,7 @@ Fig. 22: Schematic for the Bluetooth - handbox shown in Fig. 14. Four directions
 It is also necessary to setup the HC-05 and the Raspberry Pi; numerous instructions for setting up a HC-05 using the Arduino itself exist - I follow the instructions from [HC 05 setup](https://myraspberryandme.wordpress.com/2013/11/20/bluetooth-serial-communication-with-hc-05/) here, but I found the setup using the arduino itself cumbersome and instable. Rather than that, I recommend that the HC-05 is directly wired to a USB/RS232 connector on a breadboard using the setup given in Fig 22a.
 
 ![](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/HC05SetupBreadboard.jpg)
+
 Fig. 22a: Setup for programming the HC-05 via a terminal program such as CuteCom on a breadboard. The STATE pin of the HC-05 has to be set to HIGH, this is achieved here via a bridge to VCC.
 
 Once the breadboard is set up, you can connect to the HC-05 and set it up. Prior to firing up the terminal program on your computer, the RESET button has to be pressed on the HC-05. Connection parameters are 9600 baud, 8 data bits, 1 stop, no parity, no handshake. Fig. 22b shows the single steps:
@@ -84,10 +85,11 @@ Fig. 22b: Programming the HC-05 via a terminal program: The name, the baud rate 
 * Type `AT+UART:9600,1,0` ... this is the communication parameters set for the HC-05
 * Type `AT+ROLE:0` ... this sets your BT-device in SLAVE mode
 
-The crucial thing here is the MAC address, which has to be saved in TSC on the Pi.
+The crucial thing here is the MAC address, which has to be saved in TSC on the Pi (see also Fig. 6a).
+The MAC address `+ADDR:2016:2:22:0061` is 20:16:02:22:00:61 - why the zero is swallowed and some semicolons do no appear, I honestly speaking do not know. However, a MAC address is if the general form `xx:xx:xx:xx:xx:xx` and this might take some educated guesses. 
 
+Next, make sure that Bluez is downloaded - https://learn.adafruit.com/install-bluez-on-the-raspberry-pi/installation 
 
-Make sure that Bluez is downloaded - https://learn.adafruit.com/install-bluez-on-the-raspberry-pi/installation 
 Write a file rfcomm.conf in /etc/bluetooth; it should read:
 
 1. `rfcomm0 {`
