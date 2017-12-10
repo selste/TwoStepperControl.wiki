@@ -72,10 +72,19 @@ It is also necessary to setup the HC-05 and the Raspberry Pi; numerous instructi
 ![](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/HC05SetupBreadboard.jpg)
 Fig. 22a: Setup for programming the HC-05 via a terminal program such as CuteCom on a breadboard. The STATE pin of the HC-05 has to be set to HIGH, this is achieved here via a bridge to VCC.
 
-once
+Once the breadboard is set up, you can connect to the HC-05 and set it up. Prior to firing up the terminal program on your computer, the RESET button has to be pressed on the HC-05. Connection parameters are 9600 baud, 8 data bits, 1 stop, no parity, no handshake. Fig. 22b shows the single steps:
 
 ![](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/TerminalSetup.jpg)
 Fig. 22b: Programming the HC-05 via a terminal program: The name, the baud rate and the role (SLAVE in this case) have to be set using Hayes AT-commands. 
+
+* Connect to the HC-05 after pressing the HC-05 RESET button
+* Type `AT+NAME:TSC` ... this is the name of your BT-device
+* Type `AT+ADDR?` ... this requests the unique MAC address or your HC-05
+* Response is, in this case `+ADDR:2016:2:22:0061` ... more on this later ...
+* Type `AT+UART:9600,1,0` ... this is the communication parameters set for the HC-05
+* Type `AT+ROLE:0` ... this sets your BT-device in SLAVE mode
+
+The crucial thing here is the MAC address, which has to be saved in TSC on the Pi.
 
 
 Make sure that Bluez is downloaded - https://learn.adafruit.com/install-bluez-on-the-raspberry-pi/installation 
