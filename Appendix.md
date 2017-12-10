@@ -54,7 +54,7 @@ Fig. 19: When setting up the connection parameters as shown on the left hand sid
 Fig. 21a: Running the Advanced LX200 driver under ASCOM 6.3 and SkyTechX is shown here. Mainly, the right COM port has to be chosen. The dialogue is the same for CdC and C2A.
 
 ![SkyTechX-View](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/sktechx_View.jpg)
-Fig. 21a: Upon connection, SkyTechX presents itself like this when TSC is connected.
+Fig. 21b: Upon connection, SkyTechX presents itself like this when TSC is connected.
 
 ## The Bluetooth-Handbox
 
