@@ -34,7 +34,7 @@ Execute
 ```
 sudo apt-get install qtcreator libqt5serialport5-dev cmake
 ```
-to install Qt Creator 4.2.0 and Qt 5.7.1 and a whole bunch of dependencies as well as [CMAKE](https://cmake.org/), the build system used with Qt Creator.
+to install Qt Creator 4.2.0 and Qt 5.7.1 and a whole bunch of dependencies as well as [CMake](https://cmake.org/), the build system used with Qt Creator.
 
 ### OpenCV
 Run
