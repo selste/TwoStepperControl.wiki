@@ -57,35 +57,19 @@ Make sure to select _/usr/bin/gcc_ as the _C_ compiler and _/usr/bin/g++_ as the
 Then on the 'Kits' page select the entries for the 'Compiler' from the drop-down-listboxes:
 ![Qt Creator Kit](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/creator-kits.png)
 
-### Header and Source Modifications
-It is necessary to modify a couple of header and source files to successfully compile TSC, because development mostly takes place with all the libraries installed in the 'pi' homedirectory.
+### Project configuration modifications
+The configuration file for the Qt Creator project - 'TwoStepperControl.pro' has to be edited:
+* comment out or delete the INCLUDEPATH statements for the 'pi' user (lines 46 to 48)
 
-Open the 'ccd_client.h' file first, and change the INDI includes:
+If You run the build now You'll likely end up with an error message similar to this one:
 ```
-#include <libindi/indidevapi.h>
-#include <libindi/indicom.h>
-#include <libindi/baseclient.h>
+stdlib.h: No such file or directory
+#include_next <stdlib.h>
 ```
-Modify the 'ccd_client.cpp' file as well:
+This is a known bug in gcc 6.1 (https://gcc.gnu.org/bugzilla/show_bug.cgi?id=70936), easy to circumvent by adding the statement:
 ```
-#include <libindi/basedevice.h>
-#include <libindi/indiproperty.h>
+QMAKE_DEFAULT_INCDIRS = \\
 ```
-Next open 'ocv_guiding.h' and change the OpenCV includes:
-```
-#include <opencv2/core/core.hpp>
-#include <opencv2/opencv.hpp>
-#include <opencv2/imgproc/imgproc.hpp>
-```
-The same changes have to be applied to 'mainwindow.cpp', starting in line 14:
-```
-#include <opencv2/core/core.hpp>
-#include <opencv2/opencv.hpp>
-#include <opencv2/imgproc/imgproc.hpp>
-```
-Finally the configuration file for the Qt Creator project - 'TwoStepperControl.pro' has to be edited:
-* comment out or delete the INCLUDEPATH statements for the 'pi' user (lines 43 to 46)
-* comment out or delete the Linker statements for libindi (lines 64 to 66)
-* comment out or delete the INCLUDEPATH and DEPENDPATH statements for libindi (lines 68 and 69)
+to the configuration file.
 
 That's about it ... clicking the green 'Run' arrow button on the left should now result in a successful build of the application!
