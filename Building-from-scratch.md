@@ -66,7 +66,7 @@ If You run the build now You'll likely end up with an error message similar to t
 stdlib.h: No such file or directory
 #include_next <stdlib.h>
 ```
-This is a known bug in gcc 6.1 (https://gcc.gnu.org/bugzilla/show_bug.cgi?id=70936), easy to circumvent by adding the statement:
+This is a known bug in gcc 6.1 - [Hard-coded C++ header paths and relocation problem](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=70936) - easy to circumvent by adding the statement:
 ```
 QMAKE_DEFAULT_INCDIRS = \\
 ```
