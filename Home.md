@@ -6,6 +6,6 @@ There's a dedicated repository and web page for documentation dealing with setup
 
 We'll briefly touch the
 * [[Hardware Requirements|Hardware]], and then give detailed instructions on
-* [[Building|Building-from-scratch]]
+* [[Building|Building-from-scratch]] TSC
 
 
