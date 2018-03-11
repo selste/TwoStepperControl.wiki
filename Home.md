@@ -5,7 +5,7 @@ As detailed in the README, this Wiki serves only as an HowTo for building TSC, i
 There's a dedicated repository and web page for documentation dealing with setup and operation of TSC, which You'll find [here](https://selste.github.io/tsc-site/).
 
 We'll briefly touch the
-* [Hardware Requirements|Hardware], and then give detailed instructions on
-* [Building|Building]
+* [[Hardware Requirements|Hardware]], and then give detailed instructions on
+* [[Building|Building]]
 
 
