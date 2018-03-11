@@ -1,2 +1,6 @@
-# TSC - an open control system for astronomical telescopes using a Raspberry Pi 3
-Wolfgang Birkfellner, 2017
+# TwoStepperControl - Building HowTo
+Wolfgang Birkfellner and Steffen Elste, 2018
+
+As detailed in the README, this Wiki serves only as an HowTo for building TSC, including basic information on the required (and optional) hardware.
+There's a dedicated repository and web page for documentation dealing with setup and operation of TSC, which You'll find [here](https://selste.github.io/tsc-site/).
+
