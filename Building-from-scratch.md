@@ -20,9 +20,10 @@ Make sure to download the latest of the 2.1 series provided - they start with _l
 
 Run
 ```
-./configure --disable-jni --prefix=/usr/local
-make
+sudo ./configure --disable-jni --prefix=/usr/local
+sudo make
 sudo make install
+sudo cp udev/99-phidgets.rules /etc/udev/rules.d
 ```
 to build the library and install it in _/usr/local_ - again You can instruct make the use more than one thread by appending the '-j' switch.
 
