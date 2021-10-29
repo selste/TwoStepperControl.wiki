@@ -5,7 +5,7 @@ As detailed in the README, this Wiki serves only as an HowTo for building TSC, i
 There's a dedicated site for documentation dealing with setup and operation of TSC, which You'll find [here](https://tscatm.wordpress.com/).
 
 We'll briefly touch the
-* [[Hardware Requirements|Hardware]], and then give detailed instructions on
+* [[Hardware Requirements|Hardware]], and then provide instructions on
 * [[Building TSC|Building-from-scratch]]
 
 

@@ -1,31 +1,37 @@
 ## Prerequisites
 The development of TSC is done on [Raspbian](https://www.raspberrypi.org/downloads/raspbian) exclusively - it might work on other distros as well, but it's by no means guaranteed!
 
-Most of the libraries used are available as DEB packages, in addition You'll have to manually install [Wiring Pi](http://wiringpi.com/) - for easy access of the GPIO pins - and the [Phidget21 Libraries](https://www.phidgets.com/downloads/phidget21/libraries/linux/libphidget).
-
 ### INDI
-[INDI](http://www.indilib.org/) version 1.6 ships as an archive containing DEB packages for easy install on Raspbian.
-Instructions on dependencies that have to be installed first is also provided (see [Raspberry PI](http://www.indilib.org/download/raspberry-pi.html)).
-There is one dependency missing, though - You'll also have to do
+[INDI](http://www.indilib.org/) version 1.9.2 is available for Raspbian, for details see the page [Raspberry PI](http://www.indilib.org/download/raspberry-pi.html).
+
+Be sure to install the development package as well:
 ```
-sudo apt-get install libftdi1
+apt install libindi-dev
+```
+
+### FITSIO
+Install the development package for the 'Flexible Image Transport System (FITS):
+```
+apt install libcfitsio-dev
+```
+
+### libnova
+Install the development package for the [Celestial Mechanics, Astrometry and Astrodynamics Library](http://libnova.sourceforge.net/) as well:
+```
+apt install libnova-dev
 ```
 
 ### Wiring Pi
-The code contains a handy shell script that takes care of building and installing the library. There's also the option of building DEB packages, but that just adds an additional step - building the package(s) and installing afterwards.
-The script by default uses the 'canonical' path _/usr/local_.
-
-### Phidget21 Libraries
-Make sure to download the latest of the 2.1 series provided - they start with _libphidget_ and at the time of this writing the version was 2.1.8
-
-Run
+This library ships with recent Raspbian images - open a terminal and run
 ```
-sudo ./configure --disable-jni --prefix=/usr/local
-sudo make
-sudo make install
-sudo cp udev/99-phidgets.rules /etc/udev/rules.d
+gpio -v
 ```
-to build the library and install it in _/usr/local_ - again You can instruct make the use more than one thread by appending the '-j' switch.
+
+Expected output should be something along these lines:
+```
+gpio version: 2.50
+Copyright (c) 2012-2018 Gordon Henderson
+```
 
 ### Qt and Qt Creator
 Raspbian ships with older versions of [Qt Creator](https://www.qt.io/ide/) and [Qt](https://www.qt.io/qt-for-application-development/).
@@ -35,7 +41,7 @@ Execute
 ```
 sudo apt-get install qtcreator libqt5serialport5-dev cmake
 ```
-to install Qt Creator 4.2.0 and Qt 5.7.1 and a whole bunch of dependencies as well as [CMake](https://cmake.org/), the build system used with Qt Creator.
+to install Qt Creator 4.8.2 and Qt 5.11.3 and a whole bunch of dependencies as well as [CMake](https://cmake.org/), the build system used with Qt Creator.
 
 ### OpenCV
 Run
@@ -47,20 +53,11 @@ to install the [OpenCV](http://opencv.org/) library including header files and d
 ## TSC
 Once all the preliminaries are done with it is finally time to compile TSC itself.
 Clone the repository, then start Qt Creator, locate and open the 'TwoStepperControl.pro' file to load the project.
-Qt Creator will likely complain about an incomplete setup - there's no 'Kit' configured yet.
-
-### Qt Creator Kit
-Open Tools -> Options, then select the 'Build & Run' tab on the left.
-On the 'Compilers' page add a manual entry for _C_ and _C++_ by clicking the 'Add' Button and selecting 'GCC' each time:
-![Qt Creator Compiler](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/creator-compilers.png)
-Make sure to select _/usr/bin/gcc_ as the _C_ compiler and _/usr/bin/g++_ as the _C++_ compiler, otherwise You might get a complaint later on!
-
-Then on the 'Kits' page select the entries for the 'Compiler' from the drop-down-listboxes:
-![Qt Creator Kit](https://github.com/selste/TwoStepperControl/blob/master/Manual_Imagedata/creator-kits.png)
 
 ### Project configuration modifications
 The configuration file for the Qt Creator project - 'TwoStepperControl.pro' has to be edited:
 * comment out or delete the INCLUDEPATH statements for the 'pi' user (lines 46 to 48)
+* comment out or delete the INCLUDEPATH statement for 'opencv2' as well (line 49)
 
 If You run the build now You'll likely end up with an error message similar to this one:
 ```
